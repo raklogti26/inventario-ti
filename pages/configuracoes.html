@@ -1,1 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Configurações | Inventário TI V3</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+/* =====================================
+   CONFIGURAÇÕES - LAYOUT ADMINISTRATIVO
+===================================== */
+
+body {
+    background: #eef1f5;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.config-container {
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* CABEÇALHO */
+
+.config-header {
+    margin-bottom: 25px;
+}
+
+.config-header h1 {
+    font-size: 24px;
+    color: #263449;
+    margin-bottom: 6px;
+}
+
+.config-header p {
+    font-size: 14px;
+    color: #7b8794;
+}
+
+/* PAINEL PRINCIPAL */
+
+.config-panel {
+    background: #fff;
+    border: 1px solid #e2e6ec;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+
+/* ABAS */
+
+.config-tabs {
+    display: flex;
+    gap: 5px;
+    padding: 15px 20px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.config-tab {
+    padding: 12px 22px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+}
+
+.config-tab:hover {
+    color: #2563eb;
+}
+
+.config-tab.active {
+    color: #2563eb;
+    font-weight: 600;
+    border-bottom-color: #2563eb;
+}
+
+/* CONTEÚDO */
+
+.config-body {
+    padding: 25px;
+}
+
+.config-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 20px;
+}
+
+/* TOOLBAR */
+
+.config-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.config-search {
+    width: 320px;
+    max-width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.config-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* BOTÕES */
+
+.config-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: white;
+}
+
+.config-btn-new {
+    background: #16a34a;
+}
+
+.config-btn-edit {
+    background: #2563eb;
+}
+
+.config-btn-delete {
+    background: #dc2626;
+}
+
+.config-btn-cancel {
+    background: #64748b;
+}
+
+/* TABELA */
+
+.config-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.config-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.config-table thead {
+    background: #f8fafc;
+    color: #475569;
+}
+
+.config-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.config-table td {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #475569;
+    border-bottom: 1px solid #eef1f5;
+}
+
+.config-table tbody tr {
+    cursor: pointer;
+}
+
+.config-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.config-table tbody tr.selected {
+    background: #dbeafe;
+}
+
+/* RODAPÉ */
+
+.config-footer {
+    padding: 15px 20px;
+    background: #fafbfc;
+    border-top: 1px solid #e5e7eb;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* MODAL */
+
+.config-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.45);
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.config-modal-box {
+    width: 420px;
+    max-width: 92%;
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+.config-modal-box h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+    color: #334155;
+}
+
+.config-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.config-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.config-form-group input {
+    padding: 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.config-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 700px) {
+
+    .config-container {
+        padding: 15px;
+    }
+
+    .config-tabs {
+        overflow-x: auto;
+    }
+
+    .config-tab {
+        white-space: nowrap;
+    }
+
+    .config-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .config-search {
+        width: 100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="config-container">
+
+    <!-- CABEÇALHO -->
+
+    <div class="config-header">
+        <h1>Configurações</h1>
+        <p>Gerenciamento dos parâmetros e cadastros auxiliares do sistema.</p>
+    </div>
+
+    <!-- PAINEL -->
+
+    <div class="config-panel">
+
+        <!-- ABAS -->
+
+        <div class="config-tabs">
+
+            <button class="config-tab active"
+                onclick="abrirCategoria('setores', this)">
+                Setores
+            </button>
+
+            <button class="config-tab"
+                onclick="abrirCategoria('tipos', this)">
+                Tipos
+            </button>
+
+            <button class="config-tab"
+                onclick="abrirCategoria('marcas', this)">
+                Marcas
+            </button>
+
+            <button class="config-tab"
+                onclick="abrirCategoria('status', this)">
+                Status
+            </button>
+
+        </div>
+
+        <!-- CONTEÚDO -->
+
+        <div class="config-body">
+
+            <div class="config-title" id="tituloCategoria">
+                Gerenciamento
