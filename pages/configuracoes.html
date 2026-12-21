@@ -15,82 +15,51 @@
 
 <div class="config-container">
 
-    <!-- CABEÇALHO -->
-    <div class="config-header">
-        <h1>Configurações</h1>
-        <p>Gerenciamento dos parâmetros e cadastros auxiliares do sistema.</p>
+<body>
+
+<!-- MENU LATERAL DO INVENTÁRIO TI -->
+<div class="sidebar">
+
+    <div class="logo">
+        Inventário TI
     </div>
 
-    <!-- PAINEL PRINCIPAL -->
-    <div class="config-panel">
+    <div class="menu">
 
-        <!-- ABAS -->
-        <div class="config-tabs">
+        <button onclick="window.location.href='../index.html'">
+            📊 Dashboard
+        </button>
 
-            <button type="button"
-                class="config-tab active"
-                data-categoria="setores">
-                Setores
-            </button>
+        <button onclick="window.location.href='../index.html?aba=computadores'">
+            🖥 Computadores
+        </button>
 
-            <button type="button"
-                class="config-tab"
-                data-categoria="tipos">
-                Tipos
-            </button>
+        <button onclick="window.location.href='../index.html?aba=celulares'">
+            📱 Celulares
+        </button>
 
-            <button type="button"
-                class="config-tab"
-                data-categoria="marcas">
-                Marcas
-            </button>
+        <button onclick="window.location.href='../index.html?aba=perifericos'">
+            🖨 Periféricos
+        </button>
 
-            <button type="button"
-                class="config-tab"
-                data-categoria="status">
-                Status
-            </button>
+        <button onclick="window.location.href='../index.html?aba=usuarios'">
+            👥 Usuários
+        </button>
 
-        </div>
+        <button onclick="window.location.href='configuracoes.html'">
+            ⚙️ Configurações
+        </button>
 
-        <!-- CONTEÚDO -->
-        <div class="config-body">
+    </div>
 
-            <div class="config-title" id="tituloCategoria">
-                Gerenciamento de Setores
-            </div>
+</div>
 
-            <!-- BARRA DE FERRAMENTAS -->
-            <div class="config-toolbar">
+<!-- CONTEÚDO PRINCIPAL -->
+<div class="content">
 
-                <input
-                    type="text"
-                    id="pesquisaConfig"
-                    class="config-search"
-                    placeholder="Pesquisar setor..."
-                    autocomplete="off"
-                >
+<div class="config-container">
 
-                <div class="config-actions">
-
-                    <button type="button"
-                        id="btnNovoConfig"
-                        class="config-btn config-btn-new">
-                        + Novo
-                    </button>
-
-                    <button type="button"
-                        id="btnEditarConfig"
-                        class="config-btn config-btn-edit">
-                        Editar
-                    </button>
-
-                    <button type="button"
-                        id="btnExcluirConfig"
-                        class="config-btn config-btn-delete">
-                        Excluir
-                    </button>
-
+    
                 </div>
 
             </div>
