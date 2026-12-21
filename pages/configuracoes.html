@@ -13,512 +13,896 @@
 
 <body>
 
-    <div class="config-container">
+<div class="config-container">
 
-        <!-- CABEÇALHO -->
-        <div class="config-header">
-            <h1>Configurações</h1>
-            <p>Gerenciamento dos parâmetros e cadastros auxiliares do sistema.</p>
-        </div>
-
-        <!-- PAINEL PRINCIPAL -->
-        <div class="config-panel">
-
-            <!-- ABAS -->
-            <div class="config-tabs">
-
-                <button type="button" class="config-tab active"
-                    data-categoria="setores">
-                    Setores
-                </button>
-
-                <button type="button" class="config-tab"
-                    data-categoria="tipos">
-                    Tipos
-                </button>
-
-                <button type="button" class="config-tab"
-                    data-categoria="marcas">
-                    Marcas
-                </button>
-
-                <button type="button" class="config-tab"
-                    data-categoria="status">
-                    Status
-                </button>
-
-            </div>
-
-            <!-- CONTEÚDO -->
-            <div class="config-body">
-
-                <div class="config-title" id="tituloCategoria">
-                    Gerenciamento de Setores
-                </div>
-
-                <!-- BARRA DE FERRAMENTAS -->
-                <div class="config-toolbar">
-
-                    <input
-                        type="text"
-                        id="pesquisaConfig"
-                        class="config-search"
-                        placeholder="Pesquisar setor..."
-                        autocomplete="off"
-                    >
-
-                    <div class="config-actions">
-
-                        <button type="button"
-                            id="btnNovoConfig"
-                            class="config-btn config-btn-new">
-                            + Novo
-                        </button>
-
-                        <button type="button"
-                            id="btnEditarConfig"
-                            class="config-btn config-btn-edit">
-                            Editar
-                        </button>
-
-                        <button type="button"
-                            id="btnExcluirConfig"
-                            class="config-btn config-btn-delete">
-                            Excluir
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <!-- TABELA -->
-                <div class="config-table-wrapper">
-
-                    <table class="config-table">
-
-                        <thead>
-                            <tr>
-                                <th>Descrição</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="tabelaConfig"></tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
-
-            <!-- RODAPÉ -->
-            <div class="config-footer">
-                <span id="totalRegistros">0 registros</span>
-            </div>
-
-        </div>
-
+    <!-- CABEÇALHO -->
+    <div class="config-header">
+        <h1>Configurações</h1>
+        <p>Gerenciamento dos parâmetros e cadastros auxiliares do sistema.</p>
     </div>
 
-    <!-- MODAL DE CADASTRO E EDIÇÃO -->
-    <div class="config-modal" id="modalConfig">
+    <!-- PAINEL PRINCIPAL -->
+    <div class="config-panel">
 
-        <div class="config-modal-box"
-             role="dialog"
-             aria-modal="true"
-             aria-labelledby="tituloModalConfig">
+        <!-- ABAS -->
+        <div class="config-tabs">
 
-            <h2 id="tituloModalConfig">Novo Registro</h2>
+            <button type="button"
+                class="config-tab active"
+                data-categoria="setores">
+                Setores
+            </button>
 
-            <form id="formConfig">
+            <button type="button"
+                class="config-tab"
+                data-categoria="tipos">
+                Tipos
+            </button>
 
-                <div class="config-form-group">
+            <button type="button"
+                class="config-tab"
+                data-categoria="marcas">
+                Marcas
+            </button>
 
-                    <label for="nomeRegistro" id="labelCampo">
-                        Descrição
-                    </label>
+            <button type="button"
+                class="config-tab"
+                data-categoria="status">
+                Status
+            </button>
 
-                    <input
-                        type="text"
-                        id="nomeRegistro"
-                        placeholder="Digite a descrição"
-                        maxlength="120"
-                        required
-                    >
+        </div>
 
-                </div>
+        <!-- CONTEÚDO -->
+        <div class="config-body">
 
-                <div class="config-modal-footer">
+            <div class="config-title" id="tituloCategoria">
+                Gerenciamento de Setores
+            </div>
+
+            <!-- BARRA DE FERRAMENTAS -->
+            <div class="config-toolbar">
+
+                <input
+                    type="text"
+                    id="pesquisaConfig"
+                    class="config-search"
+                    placeholder="Pesquisar setor..."
+                    autocomplete="off"
+                >
+
+                <div class="config-actions">
 
                     <button type="button"
-                        id="btnCancelarConfig"
-                        class="config-btn config-btn-cancel">
-                        Cancelar
+                        id="btnNovoConfig"
+                        class="config-btn config-btn-new">
+                        + Novo
                     </button>
 
-                    <button type="submit"
-                        class="config-btn config-btn-new">
-                        Salvar
+                    <button type="button"
+                        id="btnEditarConfig"
+                        class="config-btn config-btn-edit">
+                        Editar
+                    </button>
+
+                    <button type="button"
+                        id="btnExcluirConfig"
+                        class="config-btn config-btn-delete">
+                        Excluir
                     </button>
 
                 </div>
 
-            </form>
+            </div>
 
+            <!-- TABELA -->
+            <div class="config-table-wrapper">
+
+                <table class="config-table">
+
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaConfig"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- RODAPÉ -->
+        <div class="config-footer">
+            <span id="totalRegistros">Carregando...</span>
         </div>
 
     </div>
 
-    <script>
-        /* =========================================
-           INVENTÁRIO TI V3
-           CONFIGURAÇÕES - VERSÃO VISUAL
+</div>
 
-           Dados temporários em memória.
-           Nenhuma gravação no Firebase.
-        ========================================= */
+<!-- MODAL DE CADASTRO E EDIÇÃO -->
+<div class="config-modal" id="modalConfig">
 
-        let categoriaAtual = "setores";
-        let registroSelecionado = null;
-        let modoEdicao = false;
+    <div class="config-modal-box"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="tituloModalConfig">
 
-        const dadosConfig = {
-            setores: [],
-            tipos: [],
-            marcas: [],
-            status: []
-        };
+        <h2 id="tituloModalConfig">Novo Registro</h2>
 
-        const nomesCategorias = {
-            setores: "Setores",
-            tipos: "Tipos",
-            marcas: "Marcas",
-            status: "Status"
-        };
+        <form id="formConfig">
 
-        const nomesSingulares = {
-            setores: "Setor",
-            tipos: "Tipo",
-            marcas: "Marca",
-            status: "Status"
-        };
+            <div class="config-form-group">
 
-        const tabela = document.getElementById("tabelaConfig");
-        const pesquisa = document.getElementById("pesquisaConfig");
-        const modal = document.getElementById("modalConfig");
-        const campoNome = document.getElementById("nomeRegistro");
+                <label for="nomeRegistro" id="labelCampo">
+                    Descrição
+                </label>
 
-        /* =========================================
-           NAVEGAÇÃO ENTRE CATEGORIAS
-        ========================================= */
+                <input
+                    type="text"
+                    id="nomeRegistro"
+                    placeholder="Digite a descrição"
+                    maxlength="120"
+                    required
+                >
 
-        function abrirCategoria(categoria, botao) {
+            </div>
 
-            if (!dadosConfig[categoria]) {
-                return;
-            }
+            <div class="config-modal-footer">
 
-            categoriaAtual = categoria;
-            registroSelecionado = null;
+                <button type="button"
+                    id="btnCancelarConfig"
+                    class="config-btn config-btn-cancel">
+                    Cancelar
+                </button>
 
-            document.querySelectorAll(".config-tab")
-                .forEach(tab => {
-                    tab.classList.remove("active");
-                });
+                <button type="submit"
+                    id="btnSalvarConfig"
+                    class="config-btn config-btn-new">
+                    Salvar
+                </button>
 
-            botao.classList.add("active");
+            </div>
 
-            document.getElementById("tituloCategoria").textContent =
-                "Gerenciamento de " + nomesCategorias[categoria];
+        </form>
 
-            pesquisa.placeholder =
-                "Pesquisar " + nomesSingulares[categoria].toLowerCase() + "...";
+    </div>
 
-            pesquisa.value = "";
+</div>
 
-            atualizarTabela();
-        }
+<!-- FIREBASE E FUNCIONALIDADES -->
+<script type="module">
 
-        document.querySelectorAll(".config-tab")
-            .forEach(botao => {
+/* =========================================
+   IMPORTAÇÃO FIREBASE
+========================================= */
 
-                botao.addEventListener("click", () => {
-                    abrirCategoria(
-                        botao.dataset.categoria,
-                        botao
-                    );
-                });
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    addDoc,
+    doc,
+    updateDoc,
+    deleteDoc
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+
+/* =========================================
+   CONFIGURAÇÃO FIREBASE
+========================================= */
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyDTyRV23KZ995L-ahnK7m2lMJDv4fn0utc",
+
+    authDomain: "inventario-ti-6680d.firebaseapp.com",
+
+    projectId: "inventario-ti-6680d",
+
+    storageBucket: "inventario-ti-6680d.firebasestorage.app",
+
+    messagingSenderId: "858629077463",
+
+    appId: "1:858629077463:web:dadfdd04aca733fa79f392"
+
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+/* =========================================
+   CONFIGURAÇÃO DAS COLEÇÕES
+========================================= */
+
+const colecoes = {
+
+    setores: "config_setores",
+    tipos: "config_tipos",
+    marcas: "config_marcas",
+    status: "config_status"
+
+};
+
+const nomesCategorias = {
+
+    setores: "Setores",
+    tipos: "Tipos",
+    marcas: "Marcas",
+    status: "Status"
+
+};
+
+const nomesSingulares = {
+
+    setores: "Setor",
+    tipos: "Tipo",
+    marcas: "Marca",
+    status: "Status"
+
+};
+
+
+/* =========================================
+   VARIÁVEIS
+========================================= */
+
+let categoriaAtual = "setores";
+
+let registroSelecionado = null;
+
+let modoEdicao = false;
+
+let carregando = false;
+
+let processando = false;
+
+let carregamentosPendentes = 0;
+
+let dadosConfig = {
+
+    setores: [],
+    tipos: [],
+    marcas: [],
+    status: []
+
+};
+
+
+/* =========================================
+   ELEMENTOS DA INTERFACE
+========================================= */
+
+const tabela = document.getElementById("tabelaConfig");
+
+const pesquisa = document.getElementById("pesquisaConfig");
+
+const modal = document.getElementById("modalConfig");
+
+const campoNome = document.getElementById("nomeRegistro");
+
+const botaoSalvar = document.getElementById("btnSalvarConfig");
+
+const botaoNovo = document.getElementById("btnNovoConfig");
+
+const botaoEditar = document.getElementById("btnEditarConfig");
+
+const botaoExcluir = document.getElementById("btnExcluirConfig");
+
+const totalRegistros = document.getElementById("totalRegistros");
+
+
+/* =========================================
+   CONTROLE DE OPERAÇÕES
+========================================= */
+
+function atualizarBotoes() {
+
+    const ocupado = carregando || processando;
+
+    botaoNovo.disabled = ocupado;
+    botaoEditar.disabled = ocupado;
+    botaoExcluir.disabled = ocupado;
+
+    botaoSalvar.disabled = ocupado;
+
+}
+
+function iniciarProcessamento() {
+
+    processando = true;
+    atualizarBotoes();
+
+}
+
+function finalizarProcessamento() {
+
+    processando = false;
+    atualizarBotoes();
+
+}
+
+function mostrarMensagemErro(erro) {
+
+    console.error("Erro Firebase:", erro);
+
+    if (erro.code === "permission-denied") {
+
+        alert(
+            "Acesso negado pelo Firebase.\n\n" +
+            "Verifique as regras de segurança do Firestore."
+        );
+
+        return;
+    }
+
+    alert(
+        "Ocorreu um erro na operação.\n\n" +
+        (erro.message || "Erro desconhecido.")
+    );
+
+}
+
+
+/* =========================================
+   CARREGAR REGISTROS DO FIRESTORE
+========================================= */
+
+async function carregarRegistros(categoria) {
+
+    carregamentosPendentes++;
+
+    carregando = true;
+
+    atualizarBotoes();
+
+    if (categoriaAtual === categoria) {
+
+        totalRegistros.textContent = "Carregando registros...";
+
+    }
+
+    try {
+
+        const nomeColecao = colecoes[categoria];
+
+        const snapshot = await getDocs(
+            collection(db, nomeColecao)
+        );
+
+        const registros = [];
+
+        snapshot.forEach(documento => {
+
+            registros.push({
+
+                id: documento.id,
+
+                ...documento.data()
 
             });
 
-        /* =========================================
-           ATUALIZAR TABELA
-        ========================================= */
-
-        function atualizarTabela() {
-
-            tabela.innerHTML = "";
-
-            const texto = pesquisa.value
-                .trim()
-                .toLocaleLowerCase("pt-BR");
-
-            const registros = dadosConfig[categoriaAtual]
-                .filter(item =>
-                    item.nome
-                        .toLocaleLowerCase("pt-BR")
-                        .includes(texto)
-                );
-
-            registros.forEach(item => {
-
-                const linha = document.createElement("tr");
-                const coluna = document.createElement("td");
-
-                coluna.textContent = item.nome;
-                linha.appendChild(coluna);
-
-                if (registroSelecionado === item.id) {
-                    linha.classList.add("selected");
-                }
-
-                linha.addEventListener("click", () => {
-
-                    registroSelecionado = item.id;
-
-                    atualizarTabela();
-                });
-
-                tabela.appendChild(linha);
-            });
-
-            if (registros.length === 0) {
-
-                const linha = document.createElement("tr");
-                const coluna = document.createElement("td");
-
-                coluna.textContent = texto
-                    ? "Nenhum registro encontrado."
-                    : "Nenhum registro cadastrado.";
-
-                coluna.style.textAlign = "center";
-                coluna.style.color = "#94a3b8";
-
-                linha.appendChild(coluna);
-                tabela.appendChild(linha);
-            }
-
-            const total = registros.length;
-
-            document.getElementById("totalRegistros").textContent =
-                total + (total === 1 ? " registro" : " registros");
-        }
-
-        /* =========================================
-           PESQUISA
-        ========================================= */
-
-        pesquisa.addEventListener("input", () => {
-
-            registroSelecionado = null;
-
-            atualizarTabela();
         });
 
-        /* =========================================
-           NOVO REGISTRO
-        ========================================= */
+        registros.sort((a, b) =>
 
-        function novoRegistro() {
+            (a.nome || "").localeCompare(
+                b.nome || "",
+                "pt-BR"
+            )
 
-            modoEdicao = false;
-            registroSelecionado = null;
+        );
 
-            document.getElementById("tituloModalConfig").textContent =
-                "Novo " + nomesSingulares[categoriaAtual];
+        dadosConfig[categoria] = registros;
 
-            document.getElementById("labelCampo").textContent =
-                "Nome do " + nomesSingulares[categoriaAtual];
+        if (categoriaAtual === categoria) {
 
-            campoNome.value = "";
+            atualizarTabela();
 
-            modal.style.display = "flex";
-            campoNome.focus();
         }
 
-        /* =========================================
-           EDITAR REGISTRO
-        ========================================= */
+        console.log(
+            "Coleção carregada:",
+            nomeColecao,
+            registros.length
+        );
 
-        function editarRegistro() {
+        return true;
 
-            if (!registroSelecionado) {
-                alert("Selecione um registro para editar.");
-                return;
-            }
+    } catch (erro) {
 
-            const registro = dadosConfig[categoriaAtual]
-                .find(item => item.id === registroSelecionado);
+        mostrarMensagemErro(erro);
 
-            if (!registro) {
-                alert("Registro não encontrado.");
-                return;
-            }
+        if (categoriaAtual === categoria) {
 
-            modoEdicao = true;
+            totalRegistros.textContent =
+                "Erro ao carregar registros.";
 
-            document.getElementById("tituloModalConfig").textContent =
-                "Editar " + nomesSingulares[categoriaAtual];
-
-            document.getElementById("labelCampo").textContent =
-                "Nome do " + nomesSingulares[categoriaAtual];
-
-            campoNome.value = registro.nome;
-
-            modal.style.display = "flex";
-            campoNome.focus();
         }
 
-        /* =========================================
-           SALVAR REGISTRO
-        ========================================= */
+        return false;
 
-        function salvarRegistro(evento) {
+    } finally {
 
-            evento.preventDefault();
+        carregamentosPendentes--;
 
-            const nome = campoNome.value.trim();
+        carregando = carregamentosPendentes > 0;
 
-            if (!nome) {
-                alert("Informe uma descrição.");
-                campoNome.focus();
-                return;
-            }
+        atualizarBotoes();
 
-            const lista = dadosConfig[categoriaAtual];
+    }
 
-            const duplicado = lista.some(item =>
-                item.nome.toLocaleLowerCase("pt-BR") ===
-                    nome.toLocaleLowerCase("pt-BR") &&
-                (!modoEdicao || item.id !== registroSelecionado)
+}
+
+
+/* =========================================
+   NAVEGAÇÃO ENTRE CATEGORIAS
+========================================= */
+
+async function abrirCategoria(categoria, botao) {
+
+    if (processando) return;
+
+    categoriaAtual = categoria;
+
+    registroSelecionado = null;
+
+    document.querySelectorAll(".config-tab")
+        .forEach(tab => {
+
+            tab.classList.remove("active");
+
+        });
+
+    botao.classList.add("active");
+
+    document.getElementById("tituloCategoria").textContent =
+        "Gerenciamento de " + nomesCategorias[categoria];
+
+    pesquisa.placeholder =
+        "Pesquisar " +
+        nomesSingulares[categoria].toLowerCase() +
+        "...";
+
+    pesquisa.value = "";
+
+    await carregarRegistros(categoria);
+
+}
+
+document.querySelectorAll(".config-tab")
+    .forEach(botao => {
+
+        botao.addEventListener("click", () => {
+
+            abrirCategoria(
+                botao.dataset.categoria,
+                botao
             );
 
-            if (duplicado) {
-                alert("Este registro já existe.");
-                return;
-            }
+        });
 
-            if (modoEdicao) {
+    });
 
-                const registro = lista.find(item =>
-                    item.id === registroSelecionado
-                );
 
-                if (registro) {
-                    registro.nome = nome;
-                }
+/* =========================================
+   ATUALIZAR TABELA
+========================================= */
 
-            } else {
+function atualizarTabela() {
 
-                lista.push({
-                    id: crypto.randomUUID(),
+    tabela.innerHTML = "";
+
+    const texto = pesquisa.value
+        .trim()
+        .toLocaleLowerCase("pt-BR");
+
+    const registros = dadosConfig[categoriaAtual]
+        .filter(item =>
+
+            String(item.nome || "")
+                .toLocaleLowerCase("pt-BR")
+                .includes(texto)
+
+        );
+
+    registros.forEach(item => {
+
+        const linha = document.createElement("tr");
+
+        const coluna = document.createElement("td");
+
+        coluna.textContent = item.nome || "";
+
+        linha.appendChild(coluna);
+
+        if (registroSelecionado === item.id) {
+
+            linha.classList.add("selected");
+
+        }
+
+        linha.addEventListener("click", () => {
+
+            registroSelecionado = item.id;
+
+            atualizarTabela();
+
+        });
+
+        tabela.appendChild(linha);
+
+    });
+
+    if (registros.length === 0) {
+
+        const linha = document.createElement("tr");
+
+        const coluna = document.createElement("td");
+
+        coluna.textContent = texto
+            ? "Nenhum registro encontrado."
+            : "Nenhum registro cadastrado.";
+
+        coluna.style.textAlign = "center";
+
+        coluna.style.color = "#94a3b8";
+
+        linha.appendChild(coluna);
+
+        tabela.appendChild(linha);
+
+    }
+
+    const total = registros.length;
+
+    totalRegistros.textContent =
+        total + (total === 1 ? " registro" : " registros");
+
+}
+
+
+/* =========================================
+   PESQUISA
+========================================= */
+
+pesquisa.addEventListener("input", () => {
+
+    registroSelecionado = null;
+
+    atualizarTabela();
+
+});
+
+
+/* =========================================
+   NOVO REGISTRO
+========================================= */
+
+function novoRegistro() {
+
+    if (carregando || processando) return;
+
+    modoEdicao = false;
+
+    registroSelecionado = null;
+
+    document.getElementById("tituloModalConfig").textContent =
+        "Novo " + nomesSingulares[categoriaAtual];
+
+    document.getElementById("labelCampo").textContent =
+        "Nome do " + nomesSingulares[categoriaAtual];
+
+    campoNome.value = "";
+
+    modal.style.display = "flex";
+
+    campoNome.focus();
+
+}
+
+
+/* =========================================
+   EDITAR REGISTRO
+========================================= */
+
+function editarRegistro() {
+
+    if (carregando || processando) return;
+
+    if (!registroSelecionado) {
+
+        alert("Selecione um registro para editar.");
+
+        return;
+
+    }
+
+    const registro = dadosConfig[categoriaAtual]
+        .find(item => item.id === registroSelecionado);
+
+    if (!registro) {
+
+        alert("Registro não encontrado.");
+
+        return;
+
+    }
+
+    modoEdicao = true;
+
+    document.getElementById("tituloModalConfig").textContent =
+        "Editar " + nomesSingulares[categoriaAtual];
+
+    document.getElementById("labelCampo").textContent =
+        "Nome do " + nomesSingulares[categoriaAtual];
+
+    campoNome.value = registro.nome || "";
+
+    modal.style.display = "flex";
+
+    campoNome.focus();
+
+}
+
+
+/* =========================================
+   SALVAR REGISTRO NO FIRESTORE
+========================================= */
+
+async function salvarRegistro(evento) {
+
+    evento.preventDefault();
+
+    if (carregando || processando) return;
+
+    const nome = campoNome.value.trim();
+
+    if (!nome) {
+
+        alert("Informe uma descrição.");
+
+        campoNome.focus();
+
+        return;
+
+    }
+
+    const categoria = categoriaAtual;
+
+    const lista = dadosConfig[categoria];
+
+    const duplicado = lista.some(item =>
+
+        String(item.nome || "")
+            .toLocaleLowerCase("pt-BR") ===
+        nome.toLocaleLowerCase("pt-BR") &&
+
+        (!modoEdicao || item.id !== registroSelecionado)
+
+    );
+
+    if (duplicado) {
+
+        alert("Este registro já existe.");
+
+        return;
+
+    }
+
+    iniciarProcessamento();
+
+    try {
+
+        const nomeColecao = colecoes[categoria];
+
+        if (modoEdicao) {
+
+            const referencia = doc(
+                db,
+                nomeColecao,
+                registroSelecionado
+            );
+
+            await updateDoc(referencia, {
+
+                nome: nome
+
+            });
+
+            alert("Registro atualizado com sucesso.");
+
+        } else {
+
+            await addDoc(
+                collection(db, nomeColecao),
+                {
+
                     nome: nome
-                });
-            }
 
-            fecharModalConfig();
-
-            registroSelecionado = null;
-
-            atualizarTabela();
-        }
-
-        /* =========================================
-           EXCLUIR REGISTRO
-        ========================================= */
-
-        function excluirRegistro() {
-
-            if (!registroSelecionado) {
-                alert("Selecione um registro para excluir.");
-                return;
-            }
-
-            const registro = dadosConfig[categoriaAtual]
-                .find(item => item.id === registroSelecionado);
-
-            if (!registro) {
-                alert("Registro não encontrado.");
-                return;
-            }
-
-            const confirmar = confirm(
-                'Deseja excluir "' + registro.nome + '"?'
+                }
             );
 
-            if (!confirmar) {
-                return;
-            }
+            alert("Registro cadastrado com sucesso.");
 
-            dadosConfig[categoriaAtual] =
-                dadosConfig[categoriaAtual].filter(item =>
-                    item.id !== registroSelecionado
-                );
-
-            registroSelecionado = null;
-
-            atualizarTabela();
         }
 
-        /* =========================================
-           FECHAR MODAL
-        ========================================= */
+        fecharModalConfig();
 
-        function fecharModalConfig() {
+        registroSelecionado = null;
 
-            modal.style.display = "none";
-            modoEdicao = false;
-        }
+        await carregarRegistros(categoria);
 
-        /* =========================================
-           EVENTOS DOS BOTÕES
-        ========================================= */
+    } catch (erro) {
 
-        document.getElementById("btnNovoConfig")
-            .addEventListener("click", novoRegistro);
+        mostrarMensagemErro(erro);
 
-        document.getElementById("btnEditarConfig")
-            .addEventListener("click", editarRegistro);
+    } finally {
 
-        document.getElementById("btnExcluirConfig")
-            .addEventListener("click", excluirRegistro);
+        finalizarProcessamento();
 
-        document.getElementById("btnCancelarConfig")
-            .addEventListener("click", fecharModalConfig);
+    }
 
-        document.getElementById("formConfig")
-            .addEventListener("submit", salvarRegistro);
+}
 
-        /* =========================================
-           FECHAR MODAL COM ESC
-        ========================================= */
 
-        document.addEventListener("keydown", evento => {
+/* =========================================
+   EXCLUIR REGISTRO DO FIRESTORE
+========================================= */
 
-            if (
-                evento.key === "Escape" &&
-                modal.style.display === "flex"
-            ) {
-                fecharModalConfig();
-            }
-        });
+async function excluirRegistro() {
 
-        /* =========================================
-           INICIALIZAÇÃO
-        ========================================= */
+    if (carregando || processando) return;
 
-        atualizarTabela();
+    if (!registroSelecionado) {
 
-    </script>
+        alert("Selecione um registro para excluir.");
+
+        return;
+
+    }
+
+    const categoria = categoriaAtual;
+
+    const registro = dadosConfig[categoria]
+        .find(item => item.id === registroSelecionado);
+
+    if (!registro) {
+
+        alert("Registro não encontrado.");
+
+        return;
+
+    }
+
+    const confirmar = confirm(
+
+        'Deseja excluir "' + registro.nome + '"?\n\n' +
+
+        "A exclusão será permanente no Firebase.\n" +
+
+        "Verifique antes se este registro não está vinculado " +
+        "a algum equipamento."
+
+    );
+
+    if (!confirmar) return;
+
+    iniciarProcessamento();
+
+    try {
+
+        const referencia = doc(
+            db,
+            colecoes[categoria],
+            registroSelecionado
+        );
+
+        await deleteDoc(referencia);
+
+        alert("Registro excluído com sucesso.");
+
+        registroSelecionado = null;
+
+        await carregarRegistros(categoria);
+
+    } catch (erro) {
+
+        mostrarMensagemErro(erro);
+
+    } finally {
+
+        finalizarProcessamento();
+
+    }
+
+}
+
+
+/* =========================================
+   FECHAR MODAL
+========================================= */
+
+function fecharModalConfig() {
+
+    if (processando) return;
+
+    modal.style.display = "none";
+
+    modoEdicao = false;
+
+}
+
+
+/* =========================================
+   EVENTOS DOS BOTÕES
+========================================= */
+
+botaoNovo.addEventListener(
+    "click",
+    novoRegistro
+);
+
+botaoEditar.addEventListener(
+    "click",
+    editarRegistro
+);
+
+botaoExcluir.addEventListener(
+    "click",
+    excluirRegistro
+);
+
+document.getElementById("btnCancelarConfig")
+    .addEventListener(
+        "click",
+        fecharModalConfig
+    );
+
+document.getElementById("formConfig")
+    .addEventListener(
+        "submit",
+        salvarRegistro
+    );
+
+
+/* =========================================
+   FECHAR MODAL COM ESC
+========================================= */
+
+document.addEventListener("keydown", evento => {
+
+    if (
+        evento.key === "Escape" &&
+        modal.style.display === "flex"
+    ) {
+
+        fecharModalConfig();
+
+    }
+
+});
+
+
+/* =========================================
+   INICIALIZAÇÃO
+========================================= */
+
+await carregarRegistros("setores");
+
+console.log(
+    "Inventário TI V3 - Configurações inicializadas."
+);
+
+</script>
 
 </body>
 </html>
