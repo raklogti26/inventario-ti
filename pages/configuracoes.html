@@ -13,11 +13,10 @@
 
 <body>
 
-<div class="config-container">
+<!-- =========================================
+     MENU LATERAL
+========================================= -->
 
-<body>
-
-<!-- MENU LATERAL DO INVENTÁRIO TI -->
 <div class="sidebar">
 
     <div class="logo">
@@ -26,27 +25,33 @@
 
     <div class="menu">
 
-        <button onclick="window.location.href='../index.html'">
+        <button type="button"
+            onclick="window.location.href='../index.html'">
             📊 Dashboard
         </button>
 
-        <button onclick="window.location.href='../index.html?aba=computadores'">
+        <button type="button"
+            onclick="window.location.href='../index.html?aba=computadores'">
             🖥 Computadores
         </button>
 
-        <button onclick="window.location.href='../index.html?aba=celulares'">
+        <button type="button"
+            onclick="window.location.href='../index.html?aba=celulares'">
             📱 Celulares
         </button>
 
-        <button onclick="window.location.href='../index.html?aba=perifericos'">
+        <button type="button"
+            onclick="window.location.href='../index.html?aba=perifericos'">
             🖨 Periféricos
         </button>
 
-        <button onclick="window.location.href='../index.html?aba=usuarios'">
+        <button type="button"
+            onclick="window.location.href='../index.html?aba=usuarios'">
             👥 Usuários
         </button>
 
-        <button onclick="window.location.href='configuracoes.html'">
+        <button type="button"
+            onclick="window.location.href='configuracoes.html'">
             ⚙️ Configurações
         </button>
 
@@ -54,53 +59,154 @@
 
 </div>
 
-<!-- CONTEÚDO PRINCIPAL -->
+<!-- =========================================
+     CONTEÚDO PRINCIPAL
+========================================= -->
+
 <div class="content">
 
-<div class="config-container">
+    <div class="config-container">
 
-    
+        <!-- CABEÇALHO -->
+
+        <div class="config-header">
+
+            <h1>Configurações</h1>
+
+            <p>
+                Gerenciamento dos parâmetros e cadastros auxiliares do sistema.
+            </p>
+
+        </div>
+
+        <!-- PAINEL ADMINISTRATIVO -->
+
+        <div class="config-panel">
+
+            <!-- ABAS -->
+
+            <div class="config-tabs">
+
+                <button type="button"
+                    class="config-tab active"
+                    data-categoria="setores">
+                    Setores
+                </button>
+
+                <button type="button"
+                    class="config-tab"
+                    data-categoria="tipos">
+                    Tipos
+                </button>
+
+                <button type="button"
+                    class="config-tab"
+                    data-categoria="marcas">
+                    Marcas
+                </button>
+
+                <button type="button"
+                    class="config-tab"
+                    data-categoria="status">
+                    Status
+                </button>
+
+            </div>
+
+            <!-- ÁREA ADMINISTRATIVA -->
+
+            <div class="config-body">
+
+                <div class="config-title" id="tituloCategoria">
+                    Gerenciamento de Setores
+                </div>
+
+                <!-- BARRA DE FERRAMENTAS -->
+
+                <div class="config-toolbar">
+
+                    <input
+                        type="text"
+                        id="pesquisaConfig"
+                        class="config-search"
+                        placeholder="Pesquisar setor..."
+                        autocomplete="off"
+                    >
+
+                    <div class="config-actions">
+
+                        <button type="button"
+                            id="btnNovoConfig"
+                            class="config-btn config-btn-new">
+                            + Novo
+                        </button>
+
+                        <button type="button"
+                            id="btnEditarConfig"
+                            class="config-btn config-btn-edit">
+                            Editar
+                        </button>
+
+                        <button type="button"
+                            id="btnExcluirConfig"
+                            class="config-btn config-btn-delete">
+                            Excluir
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- TABELA -->
+
+                <div class="config-table-wrapper">
+
+                    <table class="config-table">
+
+                        <thead>
+                            <tr>
+                                <th>Descrição</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabelaConfig"></tbody>
+
+                    </table>
+
                 </div>
 
             </div>
 
-            <!-- TABELA -->
-            <div class="config-table-wrapper">
+            <!-- RODAPÉ DO PAINEL -->
 
-                <table class="config-table">
+            <div class="config-footer">
 
-                    <thead>
-                        <tr>
-                            <th>Descrição</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="tabelaConfig"></tbody>
-
-                </table>
+                <span id="totalRegistros">
+                    Carregando...
+                </span>
 
             </div>
 
-        </div>
-
-        <!-- RODAPÉ -->
-        <div class="config-footer">
-            <span id="totalRegistros">Carregando...</span>
         </div>
 
     </div>
 
 </div>
 
-<!-- MODAL DE CADASTRO E EDIÇÃO -->
+<!-- =========================================
+     MODAL DE CADASTRO E EDIÇÃO
+========================================= -->
+
 <div class="config-modal" id="modalConfig">
 
     <div class="config-modal-box"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="tituloModalConfig">
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloModalConfig">
 
-        <h2 id="tituloModalConfig">Novo Registro</h2>
+        <h2 id="tituloModalConfig">
+            Novo Registro
+        </h2>
 
         <form id="formConfig">
 
@@ -142,7 +248,10 @@
 
 </div>
 
-<!-- FIREBASE E FUNCIONALIDADES -->
+<!-- =========================================
+     FIREBASE E FUNCIONALIDADES
+========================================= -->
+
 <script type="module">
 
 /* =========================================
