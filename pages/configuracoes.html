@@ -1,60 +1,74 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+                return;
+            }
 
-<title>Configurações | Inventário TI V3</title>
+            const confirmar = confirm(
+                'Deseja excluir "' + registro.nome + '"?'
+            );
 
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/configuracoes.css">
-   
-</head>
+            if (!confirmar) {
+                return;
+            }
 
-<body>
+            dadosConfig[categoriaAtual] =
+                dadosConfig[categoriaAtual].filter(item =>
+                    item.id !== registroSelecionado
+                );
 
-<div class="config-container">
+            registroSelecionado = null;
 
-    <!-- CABEÇALHO -->
+            atualizarTabela();
+        }
 
-    <div class="config-header">
-        <h1>Configurações</h1>
-        <p>Gerenciamento dos parâmetros e cadastros auxiliares do sistema.</p>
-    </div>
+        /* =========================================
+           FECHAR MODAL
+        ========================================= */
 
-    <!-- PAINEL -->
+        function fecharModalConfig() {
 
-    <div class="config-panel">
+            modal.style.display = "none";
+            modoEdicao = false;
+        }
 
-        <!-- ABAS -->
+        /* =========================================
+           EVENTOS DOS BOTÕES
+        ========================================= */
 
-        <div class="config-tabs">
+        document.getElementById("btnNovoConfig")
+            .addEventListener("click", novoRegistro);
 
-            <button class="config-tab active"
-                onclick="abrirCategoria('setores', this)">
-                Setores
-            </button>
+        document.getElementById("btnEditarConfig")
+            .addEventListener("click", editarRegistro);
 
-            <button class="config-tab"
-                onclick="abrirCategoria('tipos', this)">
-                Tipos
-            </button>
+        document.getElementById("btnExcluirConfig")
+            .addEventListener("click", excluirRegistro);
 
-            <button class="config-tab"
-                onclick="abrirCategoria('marcas', this)">
-                Marcas
-            </button>
+        document.getElementById("btnCancelarConfig")
+            .addEventListener("click", fecharModalConfig);
 
-            <button class="config-tab"
-                onclick="abrirCategoria('status', this)">
-                Status
-            </button>
+        document.getElementById("formConfig")
+            .addEventListener("submit", salvarRegistro);
 
-        </div>
+        /* =========================================
+           FECHAR MODAL COM ESC
+        ========================================= */
 
-        <!-- CONTEÚDO -->
+        document.addEventListener("keydown", evento => {
 
-        <div class="config-body">
+            if (
+                evento.key === "Escape" &&
+                modal.style.display === "flex"
+            ) {
+                fecharModalConfig();
+            }
+        });
 
-            <div class="config-title" id="tituloCategoria">
-                Gerenciamento
+        /* =========================================
+           INICIALIZAÇÃO
+        ========================================= */
+
+        atualizarTabela();
+
+    </script>
+
+</body>
+</html>
