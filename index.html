@@ -1255,7 +1255,9 @@ document.getElementById(
         preencherCombobox("tipo", "config_tipos");
         preencherCombobox("marca", "config_marcas");
         preencherCombobox("status", "config_status");
-
+        preencherCombobox("ram", "config_memorias");
+        preencherCombobox("armazenamento", "config_armazenamentos");
+        preencherCombobox("sistema", "config_sistemas");
     }
 
     modal.style.display = "flex";
@@ -1963,6 +1965,12 @@ async function atualizarSistema(){
     await carregarConfiguracao("config_marcas");
 
     await carregarConfiguracao("config_status");
+
+    await carregarConfiguracao("config_memorias");
+
+    await carregarConfiguracao("config_armazenamentos");
+
+    await carregarConfiguracao("config_sistemas");
     
     atualizarDashboard();
 
