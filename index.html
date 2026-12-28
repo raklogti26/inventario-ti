@@ -709,42 +709,52 @@ document.getElementById(
 
 async function carregarSetores(){
 
-    try{
+   /* ==================================
+   CARREGAR CONFIGURAÇÕES DO FIRESTORE
+================================== */
 
-        
-        const snapshot =
-        await window.getDocs(
-        window.collection(
-             window.db,
-            "config_setores"
-        )
-    );
+async function carregarConfiguracao(nomeColecao) {
 
+    try {
 
-        banco.config_setores = [];
+        const snapshot = await window.getDocs(
+            window.collection(
+                window.db,
+                nomeColecao
+            )
+        );
 
-        snapshot.forEach(doc=>{
+        banco[nomeColecao] = [];
 
-            banco.config_setores.push({
+        snapshot.forEach(documento => {
 
-                id: doc.id,
-
-                ...doc.data()
-
+            banco[nomeColecao].push({
+                id: documento.id,
+                ...documento.data()
             });
 
         });
 
-    }
-    catch(erro){
+        banco[nomeColecao].sort((a, b) =>
+            (a.nome || "").localeCompare(
+                b.nome || "",
+                "pt-BR"
+            )
+        );
+
+        console.log(
+            nomeColecao + ":",
+            banco[nomeColecao].length
+        );
+
+    } catch (erro) {
 
         console.error(
-            "Erro ao carregar setores:",
+            "Erro ao carregar " + nomeColecao + ":",
             erro
         );
 
     }
-
 }
 
 
