@@ -1928,12 +1928,16 @@ async function atualizarSistema(){
 
     await carregarPerifericos();
 
-    await carregarSetores();
+    await carregarConfiguracao("config_setores");
     
     await carregarUsuarios();
 
-    await carregarTipos();
+    await carregarConfiguracao("config_tipos");
 
+    await carregarConfiguracao("config_marcas");
+
+    await carregarConfiguracao("config_status");
+    
     atualizarDashboard();
 
     if(
