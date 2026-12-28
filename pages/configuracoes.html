@@ -111,6 +111,24 @@
                     Status
                 </button>
 
+               <button type="button"
+                   class="config-tab"
+                   data-categoria="memorias">
+                   Memória RAM
+                </button>
+
+                <button type="button"
+                    class="config-tab"
+                    data-categoria="armazenamentos">
+                    Armazenamento
+                 </button>
+
+                <button type="button"
+                    class="config-tab"
+                    data-categoria="sistemas">
+                    Sistema / Licença
+                </button>
+                
             </div>
 
             <!-- ÁREA ADMINISTRATIVA -->
@@ -307,7 +325,10 @@ const colecoes = {
     tipos: "config_tipos",
     marcas: "config_marcas",
     status: "config_status"
-
+    memorias: "config_memorias",
+    armazenamentos: "config_armazenamentos",
+    sistemas: "config_sistemas"
+    
 };
 
 const nomesCategorias = {
@@ -316,7 +337,10 @@ const nomesCategorias = {
     tipos: "Tipos",
     marcas: "Marcas",
     status: "Status"
-
+    memorias: "Memórias RAM",
+    armazenamentos: "Armazenamentos",
+    sistemas: "Sistemas / Licenças"
+    
 };
 
 const nomesSingulares = {
@@ -325,7 +349,10 @@ const nomesSingulares = {
     tipos: "Tipo",
     marcas: "Marca",
     status: "Status"
-
+    memorias: "Memória RAM",
+    armazenamentos: "Armazenamento",
+    sistemas: "Sistema / Licença"
+    
 };
 
 
@@ -351,7 +378,9 @@ let dadosConfig = {
     tipos: [],
     marcas: [],
     status: []
-
+    memorias: [],
+    armazenamentos: [],
+    sistemas: []
 };
 
 
