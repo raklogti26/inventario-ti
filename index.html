@@ -1176,13 +1176,13 @@ campos.innerHTML = `
         </div>
 
         <div class="form-group">
-            <label>Usuário</label>
-            <input type="text" id="usuario">
+            <label>Tipo</label>
+            <select id="tipo" required></select>
         </div>
 
         <div class="form-group">
             <label>Setor</label>
-            <input type="text" id="setor">
+            <select id="setor" required></select>
         </div>
 
         <div class="form-group">
@@ -1191,17 +1191,9 @@ campos.innerHTML = `
         </div>
 
         <div class="form-group">
-            <label>Status</label>
-
-            <select id="status">
-
-                <option>Em Uso</option>
-
-                <option>Disponível</option>
-
-                <option>Em Reparo</option>
-
-            </select>
+            <label>Tipo</label>
+            <select id="tipo" required></select>
+        </div>
 
         </div>
 
@@ -1212,8 +1204,9 @@ campos.innerHTML = `
 
         <div class="form-group">
             <label>Marca</label>
-            <input type="text" id="marca">
+            <select id="marca" required></select>
         </div>
+
 
         <div class="form-group">
             <label>Modelo</label>
@@ -1266,6 +1259,38 @@ campos.innerHTML = `
 
 }
 
+/* ==================================
+   COMBOBOXES DINÂMICAS
+================================== */
+
+function preencherCombobox(idCampo, nomeColecao) {
+
+    const select = document.getElementById(idCampo);
+
+    if (!select) return;
+
+    select.innerHTML = "";
+
+    const inicial = document.createElement("option");
+    inicial.value = "";
+    inicial.textContent = "Selecione...";
+    select.appendChild(inicial);
+
+    banco[nomeColecao].forEach(item => {
+
+        const opcao = document.createElement("option");
+
+        opcao.value = item.nome;
+        opcao.textContent = item.nome;
+        opcao.dataset.id = item.id;
+
+        select.appendChild(opcao);
+
+    });
+
+}
+
+        
 
 function fecharModal(){
 
