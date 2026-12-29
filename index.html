@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,382 +11,149 @@
 <body>
 
 <!-- SIDEBAR -->
-
 <div class="sidebar">
-
-    <div class="logo">
-        Inventário TI
-    </div>
+    <div class="logo">Inventário TI</div>
 
     <div class="menu">
-
-        <button onclick="abrirDashboard()">
-            📊 Dashboard
-        </button>
-
-        <button onclick="carregarTabela('computadores')">
-            🖥 Computadores
-        </button>
-
-        <button onclick="carregarTabela('celulares')">
-            📱 Celulares
-        </button>
-
-        <button onclick="carregarTabela('perifericos')">
-            🖨 Periféricos
-        </button>
-
-        <button onclick="carregarTabela('usuarios')">
-            👥 Usuários
-        </button>
-
-        <button onclick="window.location.href='pages/configuracoes.html'">
-           ⚙️ Configurações
-        </button>
-
-   </div>
-
+        <button onclick="abrirDashboard()">📊 Dashboard</button>
+        <button onclick="carregarTabela('computadores')">🖥 Computadores</button>
+        <button onclick="carregarTabela('celulares')">📱 Celulares</button>
+        <button onclick="carregarTabela('perifericos')">🖨 Periféricos</button>
+        <button onclick="carregarTabela('usuarios')">👥 Usuários</button>
+        <button onclick="window.location.href='pages/configuracoes.html'">⚙️ Configurações</button>
+    </div>
 </div>
 
 <!-- CONTEÚDO -->
-
 <div class="content">
 
-    <div class="titulo-secao" id="tituloPagina">
-
-        Dashboard
-
-    </div>
+    <div class="titulo-secao" id="tituloPagina">Dashboard</div>
 
     <!-- DASHBOARD GERAL -->
-
     <div class="cards" id="dashboardCards">
-
-        <div class="card">
-            <h2 id="qtdComp">0</h2>
-            <span>Computadores</span>
-        </div>
-
-        <div class="card">
-            <h2 id="qtdCel">0</h2>
-            <span>Celulares</span>
-        </div>
-
-        <div class="card">
-            <h2 id="qtdPer">0</h2>
-            <span>Periféricos</span>
-        </div>
-
-        <div class="card">
-            <h2 id="qtdUser">0</h2>
-            <span>Usuários</span>
-        </div>
-
-        <div class="card">
-            <h2 id="qtdUso">0</h2>
-            <span>Em Uso</span>
-        </div>
-
-        <div class="card">
-            <h2 id="qtdDisp">0</h2>
-            <span>Disponíveis</span>
-        </div>
-
-        <div class="card">
-            <h2 id="qtdReparo">0</h2>
-            <span>Em Reparo</span>
-        </div>
-
+        <div class="card"><h2 id="qtdComp">0</h2><span>Computadores</span></div>
+        <div class="card"><h2 id="qtdCel">0</h2><span>Celulares</span></div>
+        <div class="card"><h2 id="qtdPer">0</h2><span>Periféricos</span></div>
+        <div class="card"><h2 id="qtdUser">0</h2><span>Usuários</span></div>
+        <div class="card"><h2 id="qtdUso">0</h2><span>Em Uso</span></div>
+        <div class="card"><h2 id="qtdDisp">0</h2><span>Disponíveis</span></div>
+        <div class="card"><h2 id="qtdReparo">0</h2><span>Em Reparo</span></div>
     </div>
 
     <!-- MINI DASHBOARD -->
-
     <div class="cards" id="cardsSecao">
-
-        <div class="card">
-            <h2 id="secaoTotal">0</h2>
-            <span>Total</span>
-        </div>
-
-        <div class="card">
-            <h2 id="secaoUso">0</h2>
-            <span>Em Uso</span>
-        </div>
-
-        <div class="card">
-            <h2 id="secaoDisponivel">0</h2>
-            <span>Disponíveis</span>
-        </div>
-
-        <div class="card">
-            <h2 id="secaoReparo">0</h2>
-            <span>Em Reparo</span>
-        </div>
-
+        <div class="card"><h2 id="secaoTotal">0</h2><span>Total</span></div>
+        <div class="card"><h2 id="secaoUso">0</h2><span>Em Uso</span></div>
+        <div class="card"><h2 id="secaoDisponivel">0</h2><span>Disponíveis</span></div>
+        <div class="card"><h2 id="secaoReparo">0</h2><span>Em Reparo</span></div>
     </div>
 
     <!-- TOOLBAR -->
-
     <div class="toolbar">
+        <input type="text" id="pesquisa"
+               placeholder="Pesquisar patrimônio, usuário, setor ou status...">
 
-        <input
-            type="text"
-            id="pesquisa"
-            placeholder="Pesquisar patrimônio, usuário, setor ou status..."
-        >
-
-        <button class="btn btn-warning"
-                id="btnFiltro">
-
-            🔎 Filtros
-
-        </button>
-
-        <button class="btn btn-success"
-                id="btnNovo">
-
-            ➕ Novo
-
-        </button>
-
-        <button class="btn btn-primary"
-                id="btnEditar">
-
-            ✏ Editar
-
-        </button>
-
-        <button class="btn btn-danger"
-                id="btnExcluir">
-
-            🗑 Excluir
-
-        </button>
-
-        <button class="btn btn-info"
-                id="btnAtualizar">
-
-            🔄 Atualizar
-
-        </button>
-
+        <button class="btn btn-warning" id="btnFiltro">🔎 Filtros</button>
+        <button class="btn btn-success" id="btnNovo">➕ Novo</button>
+        <button class="btn btn-primary" id="btnEditar">✏ Editar</button>
+        <button class="btn btn-danger" id="btnExcluir">🗑 Excluir</button>
+        <button class="btn btn-info" id="btnAtualizar">🔄 Atualizar</button>
     </div>
 
     <!-- FILTROS -->
-
     <div id="painelFiltros">
-
         <h3>Filtros</h3>
-
-        <label>
-            <input type="checkbox" checked>
-            Computadores
-        </label>
-
-        <label>
-            <input type="checkbox" checked>
-            Celulares
-        </label>
-
-        <label>
-            <input type="checkbox" checked>
-            Periféricos
-        </label>
-
-        <label>
-            <input type="checkbox" checked>
-            Usuários
-        </label>
-
+        <label><input type="checkbox" checked> Computadores</label>
+        <label><input type="checkbox" checked> Celulares</label>
+        <label><input type="checkbox" checked> Periféricos</label>
+        <label><input type="checkbox" checked> Usuários</label>
     </div>
 
     <!-- TABELA -->
-
     <div class="table-container">
-
         <table>
-
             <thead>
-
                 <tr id="cabecalhoTabela"></tr>
-
             </thead>
-
             <tbody id="tabela"></tbody>
-
         </table>
-
     </div>
 
-<div
-    id="painelConfiguracoes"
-    style="display:none;">
+    <!-- PAINEL DE CONFIGURAÇÕES -->
+    <div id="painelConfiguracoes" style="display:none;">
+        <div class="cards">
+            <div class="card" onclick="abrirConfigSetores()" style="cursor:pointer;">
+                <h2>🏢</h2><span>Setores</span>
+            </div>
+            <div class="card" onclick="abrirConfigTipos()" style="cursor:pointer;">
+                <h2>💻</h2><span>Tipos</span>
+            </div>
+            <div class="card" onclick="abrirConfigStatus()" style="cursor:pointer;">
+                <h2>📊</h2><span>Status</span>
+            </div>
+            <div class="card" onclick="abrirConfigMarcas()" style="cursor:pointer;">
+                <h2>🏷️</h2><span>Marcas</span>
+            </div>
+        </div>
 
-    <div class="cards">
-
-    <div
-        class="card"
-        onclick="abrirConfigSetores()"
-        style="cursor:pointer;">
-
-        <h2>🏢</h2>
-        <span>Setores</span>
-
+        <div class="table-container">
+            <div id="conteudoConfiguracoes" style="padding:20px;">
+                <h3>Área de Configuração</h3>
+                <br>
+                <p>Selecione uma categoria acima para gerenciar os dados do sistema.</p>
+            </div>
+        </div>
     </div>
 
-    <div
-        class="card"
-        onclick="abrirConfigTipos()"
-        style="cursor:pointer;">
-
-        <h2>💻</h2>
-        <span>Tipos</span>
-
-    </div>
-
-    <div
-        class="card"
-        onclick="abrirConfigStatus()"
-        style="cursor:pointer;">
-
-        <h2>📊</h2>
-        <span>Status</span>
-
-    </div>
-
-    <div
-        class="card"
-        onclick="abrirConfigMarcas()"
-        style="cursor:pointer;">
-
-        <h2>🏷️</h2>
-        <span>Marcas</span>
-
-    </div>
-
+    <div class="rodape">Inventário TI V3</div>
 </div>
 
-    <div class="table-container">
-
-       <div
-    id="conteudoConfiguracoes"
-    style="padding:20px;">
-
-    <h3>Área de Configuração</h3>
-
-    <br>
-
-    <p>
-        Selecione uma categoria acima para gerenciar os dados do sistema.
-    </p>
-
-</div>
- 
-
-    </div>
-
-</div>
-    
-    <div class="rodape">
-
-        Inventário TI V3
-
-    </div>
-
-</div>
-
-<!-- MODAL -->
-
+<!-- MODAL DE CADASTRO/EDIÇÃO -->
 <div id="modalRegistro" class="modal">
-
     <div class="modal-content">
+        <div class="modal-header" id="tituloModal">Novo Registro</div>
 
-        <div class="modal-header"
-             id="tituloModal">
-
-            Novo Registro
-
-        </div>
-
-        <div id="camposModal"
-             class="form-grid">
-
-        </div>
+        <div id="camposModal" class="form-grid"></div>
 
         <div class="modal-footer">
-
-            <button
-                id="btnCancelarModal"
-                class="btn btn-danger">
-
-                Cancelar
-
-            </button>
-
-            <button
-                id="btnSalvarModal"
-                class="btn btn-success">
-
-                Salvar
-
-            </button>
-
+            <button id="btnCancelarModal" class="btn btn-danger">Cancelar</button>
+            <button id="btnSalvarModal" class="btn btn-success">Salvar</button>
         </div>
-
     </div>
-
 </div>
 
-
-<!-- NOVO MODAL DETALHES -->
-
+<!-- MODAL DE DETALHES -->
 <div id="modalDetalhes" class="modal">
-
     <div class="modal-content">
-
-        <div class="modal-header">
-
-            Detalhes do Computador
-
-        </div>
-
+        <div class="modal-header">Detalhes do Computador</div>
         <div id="conteudoDetalhes"></div>
 
         <div class="modal-footer">
-
-            <button
-                class="btn btn-primary"
-                onclick="fecharDetalhes()">
-
-                Fechar
-
-            </button>
-
+            <button class="btn btn-primary" onclick="fecharDetalhes()">Fechar</button>
         </div>
-
     </div>
-
 </div>
 
-
-
-    
-    <script>
+<script>
+/* ==================================
+   VARIÁVEIS GLOBAIS
+================================== */
 
 let abaAtual = "dashboard";
 
 let banco = {
+    computadores: [],
+    celulares: [],
+    perifericos: [],
+    usuarios: [],
 
-    computadores:[],
-    celulares:[],
-    perifericos:[],
-    usuarios:[],
-        
-    config_setores:[],
-    config_tipos:[],
-    config_status:[],
-    config_marcas:[]
-    
+    config_setores: [],
+    config_tipos: [],
+    config_status: [],
+    config_marcas: [],
+    config_memorias: [],
+    config_armazenamentos: [],
+    config_sistemas: []
 };
 
 let linhaSelecionada = null;
@@ -396,779 +164,332 @@ let modoFormulario = "novo";
    DASHBOARD
 ================================== */
 
-function abrirDashboard(){
-
+function abrirDashboard() {
     abaAtual = "dashboard";
 
-    document.getElementById(
-        "tituloPagina"
-    ).innerText = "Dashboard";
+    limparSelecao();
 
-    document.getElementById(
-        "dashboardCards"
-    ).style.display = "flex";
+    document.getElementById("tituloPagina").innerText = "Dashboard";
+    document.getElementById("dashboardCards").style.display = "flex";
+    document.getElementById("cardsSecao").style.display = "none";
 
-    document.getElementById(
-        "cardsSecao"
-    ).style.display = "none";
+    document.getElementById("btnNovo").style.display = "none";
+    document.getElementById("btnEditar").style.display = "none";
+    document.getElementById("btnExcluir").style.display = "none";
+    document.getElementById("btnFiltro").style.display = "";
 
-    document.getElementById(
-        "btnNovo"
-    ).style.display = "none";
+    document.getElementById("painelConfiguracoes").style.display = "none";
 
-    document.getElementById(
-        "btnEditar"
-    ).style.display = "none";
-
-    document.getElementById(
-        "btnExcluir"
-    ).style.display = "none";
-
-    document.getElementById(
-        "btnFiltro"
-    ).style.display = "";
+    document.querySelector(".toolbar").style.display = "flex";
+    document.querySelector(".table-container").style.display = "block";
 
     limparTabela();
-    document.getElementById(
-        "painelConfiguracoes"
-    ).style.display = "none";
-
-    document.querySelector(
-        ".toolbar"
-    ).style.display = "flex";
-
-    document.querySelector(
-        ".table-container"
-    ).style.display = "block";
-
 }
-
 
 /* ==================================
    CONFIGURAÇÕES
 ================================== */
 
-function abrirConfiguracoes(){
-
+function abrirConfiguracoes() {
     abaAtual = "configuracoes";
 
-    document.getElementById(
-        "tituloPagina"
-    ).innerText =
-    "Configurações";
+    document.getElementById("tituloPagina").innerText = "Configurações";
+    document.getElementById("dashboardCards").style.display = "none";
+    document.getElementById("cardsSecao").style.display = "none";
 
-    document.getElementById(
-        "dashboardCards"
-    ).style.display = "none";
+    document.querySelector(".toolbar").style.display = "none";
+    document.querySelector(".table-container").style.display = "none";
 
-    document.getElementById(
-        "cardsSecao"
-    ).style.display = "none";
-
-    document.querySelector(
-        ".toolbar"
-    ).style.display = "none";
-
-    document.querySelector(
-        ".table-container"
-    ).style.display = "none";
-
-    document.getElementById(
-        "painelConfiguracoes"
-    ).style.display = "block";
-
+    document.getElementById("painelConfiguracoes").style.display = "block";
 }
-   
-function abrirConfigSetores(){
 
+function abrirConfigSetores() {
+    renderizarConfiguracao("🏢 Gerenciamento de Setores", "Setor", banco.config_setores);
+}
 
+function abrirConfigTipos() {
+    renderizarConfiguracao("💻 Gerenciamento de Tipos", "Tipo", banco.config_tipos);
+}
+
+function abrirConfigStatus() {
+    renderizarConfiguracao("📊 Gerenciamento de Status", "Status", banco.config_status);
+}
+
+function abrirConfigMarcas() {
+    renderizarConfiguracao("🏷️ Gerenciamento de Marcas", "Marca", banco.config_marcas);
+}
+
+function renderizarConfiguracao(titulo, coluna, lista) {
     let linhas = "";
 
-    banco.config_setores.forEach(setor=>{
-
-        linhas += `
-            <tr>
-                <td>${setor.nome}</td>
-            </tr>
-        `;
-
+    lista.forEach(item => {
+        linhas += `<tr><td>${escaparHTML(item.nome || "")}</td></tr>`;
     });
 
-    document.getElementById(
-        "conteudoConfiguracoes"
-    ).innerHTML = `
-
-        <h3>🏢 Gerenciamento de Setores</h3>
-
+    document.getElementById("conteudoConfiguracoes").innerHTML = `
+        <h3>${titulo}</h3>
         <br>
-
         <div class="table-container">
-
             <table>
-
-                <thead>
-                    <tr>
-                        <th>Setor</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    ${linhas}
-
-                </tbody>
-
+                <thead><tr><th>${coluna}</th></tr></thead>
+                <tbody>${linhas}</tbody>
             </table>
-
         </div>
-
-        <br>
-
-        <button class="btn btn-success">
-            ➕ Novo Setor
-        </button>
-
-        <button class="btn btn-danger">
-            🗑 Excluir Setor
-        </button>
-
     `;
-
 }
 
-
-
-
-function abrirConfigTipos(){
-
-    
-    let linhas = "";
-
-    banco.config_tipos.forEach(tipo=>{
-
-        linhas += `
-            <tr>
-                <td>${tipo.nome}</td>
-            </tr>
-        `;
-
-    });
-
-    document.getElementById(
-        "conteudoConfiguracoes"
-    ).innerHTML = `
-
-        <h3>💻 Gerenciamento de Tipos</h3>
-
-        <br>
-
-        <div class="table-container">
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Tipo</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    ${linhas}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <br>
-
-        <button class="btn btn-success">
-            ➕ Novo Tipo
-        </button>
-
-        <button class="btn btn-danger">
-            🗑 Excluir Tipo
-        </button>
-
-    `;
-
-}
-
-
-
-function abrirConfigStatus(){
-
-   
-document.getElementById(
-        "conteudoConfiguracoes"
-    ).innerHTML = `
-
-        <h3>📊 Gerenciamento de Status</h3>
-
-        <br>
-
-        <div class="table-container">
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    <tr>
-                        <td>Em Uso</td>
-                    </tr>
-
-                    <tr>
-                        <td>Disponível</td>
-                    </tr>
-
-                    <tr>
-                        <td>Em Reparo</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <br>
-
-        <button class="btn btn-success">
-            ➕ Novo Status
-        </button>
-
-        <button class="btn btn-danger">
-            🗑 Excluir Status
-        </button>
-
-    `;
-
-}
-
-
-function abrirConfigMarcas(){
-
-    
-document.getElementById(
-        "conteudoConfiguracoes"
-    ).innerHTML = `
-
-        <h3>🏷️ Gerenciamento de Marcas</h3>
-
-        <br>
-
-        <div class="table-container">
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Marca</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    <tr>
-                        <td>Dell</td>
-                    </tr>
-
-                    <tr>
-                        <td>HP</td>
-                    </tr>
-
-                    <tr>
-                        <td>Lenovo</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <br>
-
-        <button class="btn btn-success">
-            ➕ Nova Marca
-        </button>
-
-        <button class="btn btn-danger">
-            🗑 Excluir Marca
-        </button>
-
-    `;
-
-}
-
-   /* ==================================
+/* ==================================
    CARREGAR CONFIGURAÇÕES DO FIRESTORE
 ================================== */
 
 async function carregarConfiguracao(nomeColecao) {
-
     try {
-
         const snapshot = await window.getDocs(
-            window.collection(
-                window.db,
-                nomeColecao
-            )
+            window.collection(window.db, nomeColecao)
         );
 
         banco[nomeColecao] = [];
 
         snapshot.forEach(documento => {
-
             banco[nomeColecao].push({
                 id: documento.id,
                 ...documento.data()
             });
-
         });
 
         banco[nomeColecao].sort((a, b) =>
-            (a.nome || "").localeCompare(
-                b.nome || "",
-                "pt-BR"
-            )
+            (a.nome || "").localeCompare(b.nome || "", "pt-BR")
         );
 
-        console.log(
-            nomeColecao + ":",
-            banco[nomeColecao].length
-        );
+        console.log(nomeColecao + ":", banco[nomeColecao].length);
 
     } catch (erro) {
-
-        console.error(
-            "Erro ao carregar " + nomeColecao + ":",
-            erro
-        );
-
+        console.error("Erro ao carregar " + nomeColecao + ":", erro);
     }
 }
-
 
 /* ==================================
    TABELAS
 ================================== */
 
-function carregarTabela(tipo){
+function carregarTabela(tipo) {
+    if (!banco[tipo]) {
+        console.warn("Tabela não reconhecida:", tipo);
+        return;
+    }
 
     abaAtual = tipo;
+    limparSelecao();
 
-    document.getElementById(
-       "painelConfiguracoes"
-    ).style.display = "none";
+    document.getElementById("painelConfiguracoes").style.display = "none";
+    document.querySelector(".toolbar").style.display = "flex";
+    document.querySelector(".table-container").style.display = "block";
 
-    document.querySelector(
-       ".toolbar"
-    ).style.display = "flex";
+    document.getElementById("tituloPagina").innerText =
+        tipo.charAt(0).toUpperCase() + tipo.slice(1);
 
-    document.querySelector(
-       ".table-container"
-    ).style.display = "block";
+    document.getElementById("dashboardCards").style.display = "none";
+    document.getElementById("cardsSecao").style.display = "flex";
 
-    document.getElementById(
-        "tituloPagina"
-    ).innerText =
-    tipo.charAt(0).toUpperCase() +
-    tipo.slice(1);
-
-    document.getElementById(
-        "dashboardCards"
-    ).style.display = "none";
-
-    document.getElementById(
-        "cardsSecao"
-    ).style.display = "flex";
-
-    document.getElementById(
-        "btnNovo"
-    ).style.display = "";
-
-    document.getElementById(
-        "btnEditar"
-    ).style.display = "";
-
-    document.getElementById(
-        "btnExcluir"
-    ).style.display = "";
-
-    document.getElementById(
-        "btnFiltro"
-    ).style.display = "none";
+    document.getElementById("btnNovo").style.display = "";
+    document.getElementById("btnEditar").style.display = "";
+    document.getElementById("btnExcluir").style.display = "";
+    document.getElementById("btnFiltro").style.display = "none";
 
     atualizarMiniDashboard(tipo);
 
-    const tabela =
-        document.getElementById("tabela");
-
-    const cabecalho =
-        document.getElementById(
-            "cabecalhoTabela"
-        );
+    const tabela = document.getElementById("tabela");
+    const cabecalho = document.getElementById("cabecalhoTabela");
 
     tabela.innerHTML = "";
     cabecalho.innerHTML = "";
 
-    if(
-        !banco[tipo] ||
-        banco[tipo].length === 0
-    ){
+    const colunas = [
+        "patrimonio",
+        "usuario",
+        "setor",
+        "modelo",
+        "status"
+    ];
+
+    colunas.forEach(coluna => {
+        cabecalho.innerHTML += `<th>${coluna}</th>`;
+    });
+
+    cabecalho.innerHTML += "<th>Detalhes</th>";
+
+    if (banco[tipo].length === 0) {
+        tabela.innerHTML = `
+            <tr>
+                <td colspan="${colunas.length + 1}" style="text-align:center;">
+                    Nenhum registro cadastrado.
+                </td>
+            </tr>
+        `;
         return;
     }
 
-    const colunas = [
-   
-    "patrimonio",
-    "usuario",
-    "setor",
-    "modelo",
-    "status"
+    banco[tipo].forEach(item => {
+        const linha = document.createElement("tr");
+        linha.dataset.id = item.id;
 
-    ];
-
-
-    colunas.forEach(col=>{
-
-       cabecalho.innerHTML +=
-       `<th>${col}</th>`;
-
-    });
-
-    cabecalho.innerHTML +=
-    `<th>Detalhes</th>`;
-
-   
-
-    banco[tipo].forEach(item=>{
-
-        let linha = `<tr data-id="${item.id}">`;
-
-        colunas.forEach(col=>{
-
-            linha +=
-            `<td>${item[col] ?? ""}</td>`;
-
+        colunas.forEach(coluna => {
+            const celula = document.createElement("td");
+            celula.textContent = item[coluna] ?? "";
+            linha.appendChild(celula);
         });
 
-        linha += `
-               <td>
-                 <button
-                 class="btn btn-info"
-                 onclick='mostrarDetalhes(${JSON.stringify(item)})'>
-                 🔍
-               </button>
-        </td>
-        `;
-        
-        linha += "</tr>";
+        const celulaDetalhes = document.createElement("td");
+        const botaoDetalhes = document.createElement("button");
 
-        tabela.innerHTML += linha;
+        botaoDetalhes.className = "btn btn-info";
+        botaoDetalhes.textContent = "🔍";
 
+        botaoDetalhes.addEventListener("click", evento => {
+            evento.stopPropagation();
+            mostrarDetalhes(item);
+        });
+
+        celulaDetalhes.appendChild(botaoDetalhes);
+        linha.appendChild(celulaDetalhes);
+
+        tabela.appendChild(linha);
+
+        linha.addEventListener("click", () => {
+            document.querySelectorAll("#tabela tr").forEach(l => {
+                l.classList.remove("selecionado");
+            });
+
+            linha.classList.add("selecionado");
+            linhaSelecionada = linha;
+            registroSelecionadoId = item.id;
+        });
     });
-
-    selecionarLinhas();
-
 }
 
 /* ==================================
    DASHBOARD GERAL
 ================================== */
 
-function atualizarDashboard(){
-
-    document.getElementById(
-        "qtdComp"
-    ).innerText =
-    banco.computadores.length;
-
-    document.getElementById(
-        "qtdCel"
-    ).innerText =
-    banco.celulares.length;
-
-    document.getElementById(
-        "qtdPer"
-    ).innerText =
-    banco.perifericos.length;
-
-    document.getElementById(
-        "qtdUser"
-    ).innerText =
-    banco.usuarios.length;
+function atualizarDashboard() {
+    document.getElementById("qtdComp").innerText = banco.computadores.length;
+    document.getElementById("qtdCel").innerText = banco.celulares.length;
+    document.getElementById("qtdPer").innerText = banco.perifericos.length;
+    document.getElementById("qtdUser").innerText = banco.usuarios.length;
 
     let uso = 0;
     let disp = 0;
     let reparo = 0;
 
     const ativos = [
-
         ...banco.computadores,
         ...banco.celulares,
         ...banco.perifericos
-
     ];
 
-    ativos.forEach(item=>{
+    ativos.forEach(item => {
+        const status = (item.status || "").toLowerCase();
 
-        const status =
-        (item.status || "")
-        .toLowerCase();
+        if (status === "em uso") uso++;
+        if (status === "disponível") disp++;
 
-        if(status === "em uso")
-            uso++;
-
-        if(status === "disponível")
-            disp++;
-
-        if(
-            status === "em reparo" ||
-            status === "em manutenção"
-        )
+        if (status === "em reparo" || status === "em manutenção") {
             reparo++;
-
+        }
     });
 
-    document.getElementById(
-        "qtdUso"
-    ).innerText = uso;
-
-    document.getElementById(
-        "qtdDisp"
-    ).innerText = disp;
-
-    document.getElementById(
-        "qtdReparo"
-    ).innerText = reparo;
-
+    document.getElementById("qtdUso").innerText = uso;
+    document.getElementById("qtdDisp").innerText = disp;
+    document.getElementById("qtdReparo").innerText = reparo;
 }
 
 /* ==================================
    MINI DASHBOARD
 ================================== */
 
-function atualizarMiniDashboard(tipo){
+function atualizarMiniDashboard(tipo) {
+    if (!banco[tipo]) return;
 
-    if(
-        !banco[tipo]
-    ){
-        return;
-    }
-
-    const lista =
-        banco[tipo];
+    const lista = banco[tipo];
 
     let uso = 0;
     let disp = 0;
     let reparo = 0;
 
-    lista.forEach(item=>{
+    lista.forEach(item => {
+        const status = (item.status || "").toLowerCase();
 
-        const status =
-        (item.status || "")
-        .toLowerCase();
+        if (status === "em uso") uso++;
+        if (status === "disponível") disp++;
 
-        if(status === "em uso")
-            uso++;
-
-        if(status === "disponível")
-            disp++;
-
-        if(
-            status === "em reparo" ||
-            status === "em manutenção"
-        )
+        if (status === "em reparo" || status === "em manutenção") {
             reparo++;
-
+        }
     });
 
-    document.getElementById(
-        "secaoTotal"
-    ).innerText =
-    lista.length;
-
-    document.getElementById(
-        "secaoUso"
-    ).innerText =
-    uso;
-
-    document.getElementById(
-        "secaoDisponivel"
-    ).innerText =
-    disp;
-
-    document.getElementById(
-        "secaoReparo"
-    ).innerText =
-    reparo;
-
+    document.getElementById("secaoTotal").innerText = lista.length;
+    document.getElementById("secaoUso").innerText = uso;
+    document.getElementById("secaoDisponivel").innerText = disp;
+    document.getElementById("secaoReparo").innerText = reparo;
 }
 
 /* ==================================
-   LIMPA TABELA
+   LIMPEZA E SELEÇÃO
 ================================== */
 
-function limparTabela(){
-
-    document.getElementById(
-        "tabela"
-    ).innerHTML = "";
-
-    document.getElementById(
-        "cabecalhoTabela"
-    ).innerHTML = "";
-
+function limparTabela() {
+    document.getElementById("tabela").innerHTML = "";
+    document.getElementById("cabecalhoTabela").innerHTML = "";
 }
 
-/* ==================================
-   SELEÇÃO
-================================== */
-
-function selecionarLinhas(){
-
-    document
-    .querySelectorAll(
-        "#tabela tr"
-    )
-    .forEach(linha=>{
-
-        linha.addEventListener(
-            "click",
-            ()=>{
-
-                document
-                .querySelectorAll(
-                    "#tabela tr"
-                )
-                .forEach(l=>{
-
-                    l.classList.remove(
-                        "selecionado"
-                    );
-
-                });
-
-                linha.classList.add(
-                    "selecionado"
-                );
-
-                linhaSelecionada =
-                    linha;
-                registroSelecionadoId =
-                linha.dataset.id;
-            }
-        );
-
-    });
-
+function limparSelecao() {
+    linhaSelecionada = null;
+    registroSelecionadoId = null;
 }
 
 /* ==================================
    PESQUISA
 ================================== */
 
-document
-.getElementById(
-    "pesquisa"
-)
-.addEventListener(
-    "keyup",
-    function(){
+document.getElementById("pesquisa").addEventListener("input", function() {
+    const texto = this.value.toLowerCase();
 
-        const texto =
-        this.value
-        .toLowerCase();
-
-        document
-        .querySelectorAll(
-            "#tabela tr"
-        )
-        .forEach(linha=>{
-
-            linha.style.display =
-
-            linha.innerText
-            .toLowerCase()
-            .includes(texto)
-
+    document.querySelectorAll("#tabela tr").forEach(linha => {
+        linha.style.display = linha.innerText.toLowerCase().includes(texto)
             ? ""
-
             : "none";
-
-        });
-
-    }
-);
+    });
+});
 
 /* ==================================
    FILTROS
 ================================== */
 
-document
-.getElementById(
-    "btnFiltro"
-)
-.addEventListener(
-    "click",
-    ()=>{
+document.getElementById("btnFiltro").addEventListener("click", () => {
+    const painel = document.getElementById("painelFiltros");
 
-        const painel =
-        document.getElementById(
-            "painelFiltros"
-        );
-
-        painel.style.display =
-
-        painel.style.display ===
-        "block"
-
-        ? "none"
-
-        : "block";
-
-    }
-);
+    painel.style.display =
+        painel.style.display === "block" ? "none" : "block";
+});
 
 /* ==================================
    MODAL
 ================================== */
 
-const modal =
-document.getElementById(
-    "modalRegistro"
-);
+const modal = document.getElementById("modalRegistro");
 
-function abrirModal(titulo){
+function abrirModal(titulo) {
+    if (abaAtual !== "computadores") {
+        alert("O formulário deste módulo ainda será implementado.");
+        return;
+    }
 
-    
-document.getElementById(
-        "tituloModal"
-    ).innerText = titulo;
+    document.getElementById("tituloModal").innerText = titulo;
 
-    const campos =
-    document.getElementById(
-        "camposModal"
-    );
+    const campos = document.getElementById("camposModal");
 
-    campos.innerHTML = "";
-
-    if(abaAtual === "computadores"){
-
-   
     campos.innerHTML = `
-
-      <div class="form-group">
+        <div class="form-group">
             <label>Patrimônio</label>
             <input type="text" id="patrimonio">
         </div>
@@ -1247,32 +568,20 @@ document.getElementById(
             <label>Observação</label>
             <textarea id="observacao"></textarea>
         </div>
-  
     `;
 
-}
-
-        if (abaAtual === "computadores") {
-
-        preencherCombobox("setor", "config_setores");
-        preencherCombobox("tipo", "config_tipos");
-        preencherCombobox("marca", "config_marcas");
-        preencherCombobox("status", "config_status");
-        preencherCombobox("ram", "config_memorias");
-        preencherCombobox("armazenamento", "config_armazenamentos");
-        preencherCombobox("sistema", "config_sistemas");
-    }
+    preencherCombobox("setor", "config_setores");
+    preencherCombobox("tipo", "config_tipos");
+    preencherCombobox("marca", "config_marcas");
+    preencherCombobox("status", "config_status");
+    preencherCombobox("ram", "config_memorias");
+    preencherCombobox("armazenamento", "config_armazenamentos");
+    preencherCombobox("sistema", "config_sistemas");
 
     modal.style.display = "flex";
-
 }
 
-/* ==================================
-   COMBOBOXES DINÂMICAS
-================================== */
-
 function preencherCombobox(idCampo, nomeColecao) {
-
     const select = document.getElementById(idCampo);
 
     if (!select) return;
@@ -1284,8 +593,7 @@ function preencherCombobox(idCampo, nomeColecao) {
     inicial.textContent = "Selecione...";
     select.appendChild(inicial);
 
-    banco[nomeColecao].forEach(item => {
-
+    (banco[nomeColecao] || []).forEach(item => {
         const opcao = document.createElement("option");
 
         opcao.value = item.nome;
@@ -1293,674 +601,442 @@ function preencherCombobox(idCampo, nomeColecao) {
         opcao.dataset.id = item.id;
 
         select.appendChild(opcao);
-
     });
-
 }
 
-        
+function preencherFormularioEdicao(item) {
+    const campos = [
+        "patrimonio",
+        "dominio",
+        "setor",
+        "serial",
+        "tipo",
+        "marca",
+        "modelo",
+        "cpu",
+        "ram",
+        "armazenamento",
+        "gpu",
+        "sistema",
+        "usuario",
+        "usuarioAnterior",
+        "status",
+        "observacao"
+    ];
 
-function fecharModal(){
+    campos.forEach(campo => {
+        const elemento = document.getElementById(campo);
 
-    modal.style.display =
-    "none";
-
+        if (elemento) {
+            elemento.value = item[campo] ?? "";
+        }
+    });
 }
 
-        
-function fecharDetalhes(){
-
-    document.getElementById(
-        "modalDetalhes"
-    ).style.display = "none";
-
+function fecharModal() {
+    modal.style.display = "none";
 }
 
+function fecharDetalhes() {
+    document.getElementById("modalDetalhes").style.display = "none";
+}
 
-function mostrarDetalhes(item){
+/* ==================================
+   DETALHES
+================================== */
 
+function mostrarDetalhes(item) {
     const ordemCampos = [
-
         "patrimonio",
         "dominio",
         "usuario",
         "setor",
-
         "serial",
         "status",
-
         "tipo",
         "marca",
         "modelo",
-
         "cpu",
         "ram",
         "gpu",
         "armazenamento",
-
         "sistema",
-
         "usuarioAnterior",
-
         "observacao"
-
     ];
 
     const nomesCampos = {
-
         patrimonio: "Patrimônio",
         dominio: "Domínio",
         usuario: "Usuário",
         setor: "Setor",
-
         serial: "Serial",
         status: "Status",
-
         tipo: "Tipo",
         marca: "Marca",
         modelo: "Modelo",
-
         cpu: "CPU",
         ram: "RAM",
         gpu: "GPU",
         armazenamento: "Armazenamento",
-
         sistema: "Sistema",
-
         usuarioAnterior: "Usuário Anterior",
-
         observacao: "Observação"
-
     };
 
     let detalhes = "";
 
-    ordemCampos.forEach(campo=>{
-
-        if(
+    ordemCampos.forEach(campo => {
+        if (
             item[campo] === "" ||
             item[campo] === null ||
             item[campo] === undefined
-        ){
+        ) {
             return;
         }
 
-        detalhes +=
-        `${nomesCampos[campo]}: ${item[campo]}\n`;
-
+        detalhes += `${nomesCampos[campo]}: ${item[campo]}\n`;
     });
 
-    
-document.getElementById(
-    "conteudoDetalhes"
-).innerHTML =
+    document.getElementById("conteudoDetalhes").innerHTML =
+        `<pre>${escaparHTML(detalhes)}</pre>`;
 
-`<pre>${detalhes}</pre>`;
-
-document.getElementById(
-    "modalDetalhes"
-).style.display = "flex";
-
-
+    document.getElementById("modalDetalhes").style.display = "flex";
 }
 
-        
-document
-.getElementById(
-    "btnCancelarModal"
-)
-.addEventListener(
-    "click",
-    fecharModal
-);
+function escaparHTML(valor) {
+    return String(valor).replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[caractere]);
+}
+
+/* ==================================
+   BOTÕES DO MODAL
+================================== */
+
+document.getElementById("btnCancelarModal").addEventListener("click", fecharModal);
 
 /* ==================================
    CRUD VISUAL
 ================================== */
 
-document
-.getElementById(
-    "btnNovo"
-)
-.addEventListener(
-    "click",
-    ()=>{
+document.getElementById("btnNovo").addEventListener("click", () => {
+    if (abaAtual !== "computadores") {
+        alert("O cadastro deste módulo ainda será implementado.");
+        return;
+    }
 
-        abrirModal(
-            "Novo Registro"
+    modoFormulario = "novo";
+    registroSelecionadoId = null;
+    linhaSelecionada = null;
+
+    abrirModal("Novo Computador");
+});
+
+document.getElementById("btnEditar").addEventListener("click", () => {
+    if (abaAtual !== "computadores") {
+        alert("A edição deste módulo ainda será implementada.");
+        return;
+    }
+
+    if (!registroSelecionadoId) {
+        alert("Selecione um computador.");
+        return;
+    }
+
+    const computador = banco.computadores.find(
+        item => item.id === registroSelecionadoId
+    );
+
+    if (!computador) {
+        alert("Não foi possível localizar o computador selecionado.");
+        return;
+    }
+
+    modoFormulario = "editar";
+
+    abrirModal("Editar Computador");
+    preencherFormularioEdicao(computador);
+});
+
+document.getElementById("btnExcluir").addEventListener("click", async () => {
+    if (abaAtual !== "computadores") {
+        alert("A exclusão deste módulo ainda será implementada.");
+        return;
+    }
+
+    if (!registroSelecionadoId) {
+        alert("Selecione um computador.");
+        return;
+    }
+
+    const confirmar = confirm("Deseja realmente excluir este computador?");
+
+    if (!confirmar) return;
+
+    try {
+        await window.deleteDoc(
+            window.doc(
+                window.db,
+                "Computadores",
+                registroSelecionadoId
+            )
         );
 
+        alert("Computador excluído com sucesso.");
+
+        limparSelecao();
+        await atualizarSistema();
+
+    } catch (erro) {
+        console.error("Erro ao excluir:", erro);
+        alert("Erro ao excluir computador: " + erro.message);
     }
-);
-
-
-document
-.getElementById(
-    "btnExcluir"
-)
-.addEventListener(
-    "click",
-    async ()=>{
-
-        if(!registroSelecionadoId){
-
-            alert("Selecione um registro.");
-
-            return;
-
-        }
-
-        const confirmar = confirm(
-            "Deseja realmente excluir este computador?"
-        );
-
-        if(!confirmar) return;
-
-        try{
-
-            if(abaAtual !== "computadores"){
-
-                alert("Exclusão disponível apenas para computadores.");
-
-                return;
-
-            }
-
-            await window.deleteDoc(
-                window.doc(
-                    window.db,
-                    "Computadores",
-                    registroSelecionadoId
-                )
-            );
-
-            alert("Computador excluído com sucesso.");
-
-            linhaSelecionada = null;
-            registroSelecionadoId = null;
-
-            await atualizarSistema();
-
-        }
-        catch(erro){
-
-            console.error("Erro ao excluir:", erro);
-
-            alert(
-                "Erro ao excluir computador: " + erro.message
-            );
-
-        }
-
-    }
-);
-
-
-        if(!linhaSelecionada){
-
-            alert(
-                "Selecione um registro."
-            );
-
-            return;
-
-        }
-
-         modoFormulario = "editar";
-
-         registroSelecionadoId =
-         linhaSelecionada.dataset.id;
-
-        abrirModal(
-             "Editar Registro"
-            
-        );
-
-    }
-);
-
-document
-.getElementById(
-    "btnExcluir"
-)
-.addEventListener(
-    "click",
-    ()=>{
-
-        if(!linhaSelecionada){
-
-            alert(
-                "Selecione um registro."
-            );
-
-            return;
-
-        }
-
-        const confirmar =
-        confirm(
-            "Deseja excluir o registro?"
-        );
-
-        if(confirmar){
-
-            linhaSelecionada.remove();
-
-            linhaSelecionada = null;
-
-        }
-
-    }
-);
-
-
+});
 
 /* ==================================
-   INICIALIZAÇÃO
+   INICIALIZAÇÃO VISUAL
 ================================== */
 
 abrirDashboard();
 
 </script>
 
-    <script type="module">
+<script type="module">
 
 import {
     initializeApp
-}
-from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
 import {
     getFirestore,
     collection,
     getDocs,
     addDoc,
+    updateDoc,
     deleteDoc,
     doc
-}
-from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 /* ==================================
    FIREBASE
 ================================== */
 
 const firebaseConfig = {
-
-    apiKey:
-    "AIzaSyDTyRV23KZ995L-ahnK7m2lMJDv4fn0utc",
-
-    authDomain:
-    "inventario-ti-6680d.firebaseapp.com",
-
-    projectId:
-    "inventario-ti-6680d",
-
-    storageBucket:
-    "inventario-ti-6680d.firebasestorage.app",
-
-    messagingSenderId:
-    "858629077463",
-
-    appId:
-    "1:858629077463:web:dadfdd04aca733fa79f392"
-
+    apiKey: "AIzaSyDTyRV23KZ995L-ahnK7m2lMJDv4fn0utc",
+    authDomain: "inventario-ti-6680d.firebaseapp.com",
+    projectId: "inventario-ti-6680d",
+    storageBucket: "inventario-ti-6680d.firebasestorage.app",
+    messagingSenderId: "858629077463",
+    appId: "1:858629077463:web:dadfdd04aca733fa79f392"
 };
 
-const app =
-initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-const db =
-getFirestore(app);
-        
 window.db = db;
 window.addDoc = addDoc;
+window.updateDoc = updateDoc;
 window.collection = collection;
 window.getDocs = getDocs;
 window.deleteDoc = deleteDoc;
 window.doc = doc;
 
+/* ==================================
+   SALVAR COMPUTADOR
+================================== */
 
-document
-.getElementById(
-    "btnSalvarModal"
-)
-.addEventListener(
-    "click",
-    async ()=>{
+document.getElementById("btnSalvarModal").addEventListener("click", async () => {
+    if (abaAtual !== "computadores") {
+        alert("Este formulário é destinado ao cadastro de computadores.");
+        return;
+    }
 
-        try{
+    try {
+        const computador = {
+            patrimonio: document.getElementById("patrimonio").value.trim(),
+            dominio: document.getElementById("dominio").value.trim(),
+            usuario: document.getElementById("usuario").value.trim(),
+            setor: document.getElementById("setor").value,
+            serial: document.getElementById("serial").value.trim(),
+            status: document.getElementById("status").value,
+            tipo: document.getElementById("tipo").value,
+            marca: document.getElementById("marca").value,
+            modelo: document.getElementById("modelo").value.trim(),
+            cpu: document.getElementById("cpu").value.trim(),
+            ram: document.getElementById("ram").value,
+            armazenamento: document.getElementById("armazenamento").value,
+            gpu: document.getElementById("gpu").value.trim(),
+            sistema: document.getElementById("sistema").value,
+            usuarioAnterior: document.getElementById("usuarioAnterior").value.trim(),
+            observacao: document.getElementById("observacao").value.trim()
+        };
 
-            const computador = {
+        if (modoFormulario === "editar") {
+            if (!registroSelecionadoId) {
+                alert("Não foi possível identificar o computador para edição.");
+                return;
+            }
 
-                patrimonio:
-                document.getElementById("patrimonio").value,
-
-                dominio:
-                document.getElementById("dominio").value,
-
-                usuario:
-                document.getElementById("usuario").value,
-
-                setor:
-                document.getElementById("setor").value,
-
-                serial:
-                document.getElementById("serial").value,
-
-                status:
-                document.getElementById("status").value,
-
-                tipo:
-                document.getElementById("tipo").value,
-
-                marca:
-                document.getElementById("marca").value,
-
-                modelo:
-                document.getElementById("modelo").value,
-
-                cpu:
-                document.getElementById("cpu").value,
-
-                ram:
-                document.getElementById("ram").value,
-
-                armazenamento:
-                document.getElementById("armazenamento").value,
-
-                gpu:
-                document.getElementById("gpu").value,
-
-                sistema:
-                document.getElementById("sistema").value,
-
-                usuarioAnterior:
-                document.getElementById("usuarioAnterior").value,
-
-                observacao:
-                document.getElementById("observacao").value
-
-            };
-
-            await addDoc(
-                collection(
-                    db,
-                    "Computadores"
-                ),
+            await updateDoc(
+                doc(db, "Computadores", registroSelecionadoId),
                 computador
             );
 
-            alert(
-                "Computador cadastrado com sucesso."
+            alert("Computador atualizado com sucesso.");
+
+        } else {
+            await addDoc(
+                collection(db, "Computadores"),
+                computador
             );
 
-            fecharModal();
-
-            await atualizarSistema();
-
-        }
-        catch(erro){
-
-            console.error(
-                erro
-            );
-
-            alert(
-                erro.message
-            );
-
+            alert("Computador cadastrado com sucesso.");
         }
 
+        fecharModal();
+        limparSelecao();
+
+        await atualizarSistema();
+
+    } catch (erro) {
+        console.error("Erro ao salvar computador:", erro);
+        alert("Erro ao salvar: " + erro.message);
     }
-);
+});
 
-
-        
 /* ==================================
-   COMPUTADORES
+   CARREGAR COMPUTADORES
 ================================== */
 
-async function carregarComputadores(){
-
-    try{
-
-        const snapshot =
-        await getDocs(
-            collection(
-                db,
-                "Computadores"
-            )
-        );
+async function carregarComputadores() {
+    try {
+        const snapshot = await getDocs(collection(db, "Computadores"));
 
         banco.computadores = [];
 
-        snapshot.forEach(doc=>{
-
+        snapshot.forEach(documento => {
             banco.computadores.push({
-
-                id: doc.id,
-
-                ...doc.data()
-
+                id: documento.id,
+                ...documento.data()
             });
-
         });
 
-        console.log(
-            "Computadores:",
-            banco.computadores.length
-        );
+        console.log("Computadores:", banco.computadores.length);
 
+    } catch (erro) {
+        console.error("Erro Computadores:", erro);
     }
-    catch(erro){
-
-        console.error(
-            "Erro Computadores:",
-            erro
-        );
-
-    }
-
 }
 
 /* ==================================
-   CELULARES
+   CARREGAR CELULARES
 ================================== */
 
-async function carregarCelulares(){
-
-    try{
-
-        const snapshot =
-        await getDocs(
-            collection(
-                db,
-                "Celulares"
-            )
-        );
+async function carregarCelulares() {
+    try {
+        const snapshot = await getDocs(collection(db, "Celulares"));
 
         banco.celulares = [];
 
-        snapshot.forEach(doc=>{
-
+        snapshot.forEach(documento => {
             banco.celulares.push({
-
-                id: doc.id,
-
-                ...doc.data()
-
+                id: documento.id,
+                ...documento.data()
             });
-
         });
 
-        console.log(
-            "Celulares:",
-            banco.celulares.length
-        );
+        console.log("Celulares:", banco.celulares.length);
 
+    } catch (erro) {
+        console.error("Erro Celulares:", erro);
     }
-    catch(erro){
-
-        console.error(
-            "Erro Celulares:",
-            erro
-        );
-
-    }
-
 }
 
 /* ==================================
-   PERIFERICOS
+   CARREGAR PERIFÉRICOS
 ================================== */
 
-async function carregarPerifericos(){
-
-    try{
-
-        const snapshot =
-        await getDocs(
-            collection(
-                db,
-                "perifericos"
-            )
-        );
+async function carregarPerifericos() {
+    try {
+        const snapshot = await getDocs(collection(db, "perifericos"));
 
         banco.perifericos = [];
 
-        snapshot.forEach(doc=>{
-
+        snapshot.forEach(documento => {
             banco.perifericos.push({
-
-                id: doc.id,
-
-                ...doc.data()
-
+                id: documento.id,
+                ...documento.data()
             });
-
         });
 
-        console.log(
-            "Periféricos:",
-            banco.perifericos.length
-        );
+        console.log("Periféricos:", banco.perifericos.length);
 
+    } catch (erro) {
+        console.error("Erro Periféricos:", erro);
     }
-    catch(erro){
-
-        console.error(
-            "Erro Periféricos:",
-            erro
-        );
-
-    }
-
 }
 
 /* ==================================
-   USUARIOS
+   CARREGAR USUÁRIOS
 ================================== */
 
-async function carregarUsuarios(){
-
-    try{
-
-        const snapshot =
-        await getDocs(
-            collection(
-                db,
-                "usuarios"
-            )
-        );
+async function carregarUsuarios() {
+    try {
+        const snapshot = await getDocs(collection(db, "usuarios"));
 
         banco.usuarios = [];
 
-        snapshot.forEach(doc=>{
-
+        snapshot.forEach(documento => {
             banco.usuarios.push({
-
-                id: doc.id,
-
-                ...doc.data()
-
+                id: documento.id,
+                ...documento.data()
             });
-
         });
 
-        console.log(
-            "Usuários:",
-            banco.usuarios.length
-        );
+        console.log("Usuários:", banco.usuarios.length);
 
+    } catch (erro) {
+        console.error("Erro Usuários:", erro);
     }
-    catch(erro){
-
-        console.error(
-            "Erro Usuários:",
-            erro
-        );
-
-    }
-
 }
 
-
-
-        
-        
 /* ==================================
    ATUALIZAÇÃO GERAL
 ================================== */
 
-async function atualizarSistema(){
-
-    window.atualizarSistema = atualizarSistema;
-    
+async function atualizarSistema() {
     await carregarComputadores();
-
     await carregarCelulares();
-
     await carregarPerifericos();
 
     await carregarConfiguracao("config_setores");
-    
     await carregarUsuarios();
-
     await carregarConfiguracao("config_tipos");
-
     await carregarConfiguracao("config_marcas");
-
     await carregarConfiguracao("config_status");
-
     await carregarConfiguracao("config_memorias");
-
     await carregarConfiguracao("config_armazenamentos");
-
     await carregarConfiguracao("config_sistemas");
-    
+
     atualizarDashboard();
 
-    if(
-        abaAtual !== "dashboard"
-    ){
-
-        carregarTabela(
-            abaAtual
-        );
-
+    if (abaAtual !== "dashboard" && banco[abaAtual]) {
+        carregarTabela(abaAtual);
     }
-
 }
+
+window.atualizarSistema = atualizarSistema;
 
 /* ==================================
    BOTÃO ATUALIZAR
 ================================== */
 
-document
-.getElementById(
-    "btnAtualizar"
-)
-.addEventListener(
+document.getElementById("btnAtualizar").addEventListener(
     "click",
     atualizarSistema
 );
@@ -1969,16 +1045,18 @@ document
    INICIALIZAÇÃO
 ================================== */
 
-await atualizarSistema();
+try {
+    await atualizarSistema();
+    abrirDashboard();
 
-abrirDashboard();
+    console.log("Inventário TI V3 carregado.");
 
-console.log(
-    "Inventário TI V3 carregado."
-);
+} catch (erro) {
+    console.error("Erro na inicialização:", erro);
+    alert("Ocorreu um erro ao carregar o Inventário TI. Consulte o Console.");
+}
 
 </script>
 
 </body>
 </html>
-
