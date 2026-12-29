@@ -1433,13 +1433,68 @@ document
     }
 );
 
+
 document
 .getElementById(
-    "btnEditar"
+    "btnExcluir"
 )
 .addEventListener(
     "click",
-    ()=>{
+    async ()=>{
+
+        if(!registroSelecionadoId){
+
+            alert("Selecione um registro.");
+
+            return;
+
+        }
+
+        const confirmar = confirm(
+            "Deseja realmente excluir este computador?"
+        );
+
+        if(!confirmar) return;
+
+        try{
+
+            if(abaAtual !== "computadores"){
+
+                alert("Exclusão disponível apenas para computadores.");
+
+                return;
+
+            }
+
+            await window.deleteDoc(
+                window.doc(
+                    window.db,
+                    "Computadores",
+                    registroSelecionadoId
+                )
+            );
+
+            alert("Computador excluído com sucesso.");
+
+            linhaSelecionada = null;
+            registroSelecionadoId = null;
+
+            await atualizarSistema();
+
+        }
+        catch(erro){
+
+            console.error("Erro ao excluir:", erro);
+
+            alert(
+                "Erro ao excluir computador: " + erro.message
+            );
+
+        }
+
+    }
+);
+
 
         if(!linhaSelecionada){
 
