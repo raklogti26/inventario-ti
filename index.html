@@ -1065,7 +1065,8 @@ function selecionarLinhas(){
 
                 linhaSelecionada =
                     linha;
-
+                registroSelecionadoId =
+                linha.dataset.id;
             }
         );
 
@@ -1450,8 +1451,14 @@ document
 
         }
 
+         modoFormulario = "editar";
+
+         registroSelecionadoId =
+         linhaSelecionada.dataset.id;
+
         abrirModal(
-            "Editar Registro"
+             "Editar Registro"
+            
         );
 
     }
