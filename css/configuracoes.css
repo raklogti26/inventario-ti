@@ -3,6 +3,36 @@
    CONFIGURAÇÕES - ESTILO ADMINISTRATIVO
 ========================================= */
 
+/* NAVEGAÇÃO POR ABAS */
+
+/* GRUPOS DE CONFIGURAÇÕES */
+
+.config-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 18px 20px 0;
+}
+
+.config-group {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.config-group-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.config-groups .config-tabs {
+    padding: 0;
+    border-bottom: none;
+}
+
+
 .config-container {
     padding: 25px;
     max-width: 1400px;
