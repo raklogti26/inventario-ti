@@ -853,7 +853,7 @@ function carregarTabela(tipo){
 
     banco[tipo].forEach(item=>{
 
-        let linha = "<tr>";
+        let linha = `<tr data-id="${item.id}">`;
 
         colunas.forEach(col=>{
 
