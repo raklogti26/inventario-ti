@@ -4,17 +4,224 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RH - Inventário TI V3</title>
+
+    <title>Recursos Humanos | Inventário TI V3</title>
+
+    <link rel="stylesheet" href="../css/rh.css">
+
+    <script src="../js/rh.js" defer></script>
 </head>
 
 <body>
 
-    <h1>Recursos Humanos</h1>
+<div class="app">
 
-    <h2>Colaboradores</h2>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
 
-    <p>Módulo RH iniciado com sucesso.</p>
+        <div class="logo">
+            <h2>INVENTÁRIO TI</h2>
+            <span>Gestão Corporativa</span>
+        </div>
+
+        <div class="menu-titulo">
+            RECURSOS HUMANOS
+        </div>
+
+        <nav>
+            <a href="rh.html" class="ativo">
+                Colaboradores
+            </a>
+
+            <a href="configuracoes_rh.html">
+                Configurações RH
+            </a>
+        </nav>
+
+        <div class="menu-titulo">
+            SISTEMA
+        </div>
+
+        <nav>
+            <a href="../index.html">
+                Voltar ao Inventário
+            </a>
+        </nav>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo">
+
+        <header class="topo">
+            <div>
+                <h1>Recursos Humanos</h1>
+                <p>Gerenciamento de colaboradores</p>
+            </div>
+        </header>
+
+        <!-- INDICADORES -->
+        <section class="indicadores">
+
+            <div class="card">
+                <span>Total de Colaboradores</span>
+                <h2 id="totalColaboradores">0</h2>
+            </div>
+
+            <div class="card">
+                <span>Colaboradores Ativos</span>
+                <h2 id="totalAtivos">0</h2>
+            </div>
+
+            <div class="card">
+                <span>Colaboradores Inativos</span>
+                <h2 id="totalInativos">0</h2>
+            </div>
+
+        </section>
+
+        <!-- LISTAGEM -->
+        <section class="painel">
+
+            <div class="painel-topo">
+
+                <h2>Colaboradores</h2>
+
+                <button
+                    class="btn-primary"
+                    id="btnNovoColaborador">
+                    + Novo Colaborador
+                </button>
+
+            </div>
+
+            <div class="filtros">
+
+                <input
+                    type="text"
+                    id="pesquisaColaborador"
+                    placeholder="Pesquisar colaborador...">
+
+                <select id="filtroStatus">
+                    <option value="">Todos os status</option>
+                    <option value="Ativo">Ativos</option>
+                    <option value="Inativo">Inativos</option>
+                </select>
+
+            </div>
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Cargo</th>
+                            <th>Setor</th>
+                            <th>Líder Imediato</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaColaboradores">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- MODAL DE COLABORADOR -->
+<div id="modalColaborador" class="modal">
+
+    <div class="modal-conteudo">
+
+        <div class="modal-topo">
+            <h2 id="tituloModal">Novo Colaborador</h2>
+
+            <button
+                class="btn-fechar"
+                id="btnFecharModal"
+                type="button">
+                &times;
+            </button>
+        </div>
+
+        <form id="formColaborador">
+
+            <input type="hidden" id="colaboradorId">
+
+            <div class="form-grid">
+
+                <div class="campo">
+                    <label>Nome Completo</label>
+                    <input
+                        type="text"
+                        id="nomeColaborador"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label>Cargo</label>
+                    <select id="cargoColaborador" required>
+                        <option value="">Selecione</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label>Setor</label>
+                    <select id="setorColaborador" required>
+                        <option value="">Selecione</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label>Líder Imediato</label>
+                    <select id="liderColaborador">
+                        <option value="">Selecione</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label>Status</label>
+
+                    <select id="statusColaborador">
+                        <option value="Ativo">Ativo</option>
+                        <option value="Inativo">Inativo</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="modal-acoes">
+
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="btnCancelar">
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-primary">
+                    Salvar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
 
 </body>
-
 </html>
